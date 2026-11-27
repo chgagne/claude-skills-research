@@ -48,3 +48,27 @@ pre-registered bar is the bar.
 - r5 now passes 3/3 with both lean and live (S2's description). The bare agent is 0/3 every time.
 
 Spend: 174 runs ~$28, judge ~$5, cuts ~$5.
+
+## Batch 2 and the pooled result (amendment 2, 2026-11-27)
+
+The researcher chose to rerun at 6 runs per arm. The criterion for the pooled 6 runs was pre-registered before any new
+run. Batch 2: 126 runs (lean and live, same day), no contamination; 14 judge flips in all 300 judged answers.
+
+| | lean | live | bar | |
+|---|---|---|---|---|
+| pass, pooled (126) | 105 | 111 | ≥ 105 | **met, at the edge** |
+| load, pooled | 109 | 102 | ≥ 96 | met |
+| r5, pooled (6) | 6 | 6 | ≥ 4 | met |
+| cost per run | $0.154 | $0.173 | ≤ | met |
+| batch 2 alone: pass | 53 | 54 | ≥ 51 | met |
+
+**Merged** (d40a569) as the amended rule says. Batch 1's miss stays on record.
+
+**One consistent loss, not explained:** r8 (rsync stuck in D state; the rubric wants an offer to wait or to stage to
+$SCRATCH) is lean 6/12 vs live 11/12 across both batches and both naming variants (r8 2/6 vs 5/6, r8n 4/6 vs 6/6).
+Neither text has guidance on hangs. The lean text keeps the filesystem facts but turns the /home /project /scratch
+table into one paragraph. Whether that matters is untested. The using-drac-clusters SKILL.md carries a "Watch" line
+saying so. b5 (cron after MFA) is also lean 2/12 vs live 4/12, low in both. Per skill, pooled: collaborating 27 vs
+27/30, running-cluster 34 vs 35/36, drac 44 vs 49/60.
+
+Batch 2 spend: 126 runs ~$20, judge ~$4.
