@@ -69,3 +69,15 @@ or two runs is noise (S1's r3 did not replicate); only the pooled criteria decid
   files overwritten by a sibling; it rebuilt from git, and the checks above show no file holds another skill's text.
   using-drac-clusters assets tests: 339 passed.
 - Run material `private/s3/` (S2's 21 scenarios linked), launcher, scorer `score_s3.py`, S2's judge.
+
+## Amendment 2 (2026-11-27, after the result, before any further run)
+
+Criterion 1 was missed by 2 runs (52 vs 57 of 63, bar 54), with the losses spread one run each over seven scenarios.
+**The researcher chose to rerun at 6 runs per arm.** This is a decision taken after seeing the result, and is
+reported as such. Lean and live only (same frozen copies, f66b067 and f8ad8a4), 3 more runs each on all 21
+scenarios, the two arms on the same day (126 runs); no new bare runs. Judged with the same judge, in the same
+judge directory (new runs get their own hashes).
+
+**Pre-registered now, for the pooled 6 runs (126 per arm):** (1) pass lean ≥ live − 6; (2) load lean ≥ live − 6;
+(3) r5 lean ≥ live − 2 (of 6); (4) cost lean ≤ live. All met: merge. Otherwise: no merge. The new batch is also
+reported on its own (3 runs, bar − 3), and the first batch's miss stays recorded whatever the pooled result.
