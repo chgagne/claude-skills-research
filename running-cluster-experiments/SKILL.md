@@ -216,3 +216,4 @@ Then confirm the *artifacts*, not just the exit code: record count, expected fie
 - About to report progress from a status file you have not re-verified this session
 - About to call a job successful because it exited 0
 
+Measured (S1-S3, `_evals/process-skills/`): this ~220-line text against the earlier 418-line one, 21 decision scenarios x 6 runs: same decisions within the pre-registered margin (pooled pass 105 vs 111/126 over the three process skills), 11% cheaper. Cases moved to `reference/`.
