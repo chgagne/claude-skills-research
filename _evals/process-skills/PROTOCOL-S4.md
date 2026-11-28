@@ -34,3 +34,10 @@ rate.
 ## Cost
 
 36 runs at ~$0.15 ≈ $6; judge ≈ $1.
+
+## Amendment 1 (2026-11-28, variant built, before any run)
+
+- `table` = **4ea8716** (branch `drac-fstable`): the original table plus its following two sentences ("Space is rarely
+  the limit; inodes are… Put re-fetchable data and high-file-count output on `/scratch`.") in place of the paragraph,
+  then the existing pointer to `reference/cluster-differences.md`. lean = main 013c3d6; live = S3's frozen f8ad8a4 copy.
+- Material `private/s4/` (r8, r8n linked from S3), launcher, scorer `score_s4.py` (S1's judge prompt), S1's judge.
