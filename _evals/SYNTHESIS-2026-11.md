@@ -1,93 +1,80 @@
-# What the skill evaluations have shown so far (October to November 2026)
+# What the skill evaluations have shown (October to November 2026)
 
-This summarises the with/without evaluations run since 2026-10-08. The details are in
-`_evals/README.md`, each skill's `PROTOCOL-*.md` and `RESULTS-*.md`, and the dated journal in
-`_evals/journal/`.
+Updated 2026-11-28 to cover everything through T1. This replaces the early-November version, whose proposed
+protocol (R2) has since run. Details are in `_evals/README.md`, each skill's `PROTOCOL-*.md` and `RESULTS-*.md`,
+and the dated journal in `_evals/journal/`.
 
 ## How the skills were measured
 
-Each protocol was written and committed before any run. The material was fresh: drafts and
-bibliographies from after the model's training cutoff, disguised, and checked with a memory
-probe. Usually the material carried a planted defect, sometimes real documented ones. Runs went
-headless on Opus 5.5, with the skill and without it (the "bare" agent: same model, prompt and
-tools). Hits were judged by content and arm-blind. Planted types were first calibrated on the
-bare agent and kept only when it missed them sometimes.
+Every protocol was written and committed before any run, and every later change to it is a dated amendment. The
+material was fresh (papers and bibliographies from after the model's training cutoff, checked with a memory probe),
+with either a planted defect, real documented defects, or decision scenarios with a rubric committed before the runs.
+Runs went headless on Opus 5.5, with the skill and without it (the "bare" agent: same model, prompt and tools).
+Verdicts were judged arm-blind and double-judged with a tie-break, and every "false" or contested verdict was rechecked
+against the sources. Since the judge drifts between days, the arms of a comparison now run, and are judged, the same day.
 
 ## Results by skill
 
-| Skill | Main result | What changed in the skill |
+| Skill | What was measured | Where it stands |
 |---|---|---|
-| verifying-bibliography | Planted page shifts: skill 1.00 = bare 1.00. Real errors on fresh bibliographies: reduced skill 0.83, full 0.89, bare 0.86. The gain is cost: about half the bare agent's per run | Reduced to "run the script, read the report" (D4); the given-name check raised to MAJOR (E2: 0.94) |
-| surveying-literature | Four measurements of recall on hard missing references: +4.6 to +18 points over bare, never reproduced at the +15 bar. Search results crowd out references the bare agent would list from memory | v3.3 live: cheapest version, memory list required before searching |
-| verifying-proofs | Planted single-step errors: skill 8/8 = bare 8/8 | Reduced without loss (P2). Lean 4 certification by default: certifies real findings, 0 of 23 false findings certified |
-| comparing-papers | C1: +16.7 (p = 0.375) while its extractor computed nothing. C2: a budget list the agent must answer item by item gave **+33.3 over bare (p = 0.008)**, false issues 0.04 vs 0.12 per run | Budget extractor merged |
-| reviewing-paper-sources | R1: bare agent found about 22 of 24 planted internal inconsistencies (prose vs table, claim vs far table, gain inside a reported spread). Subtler plants could not be built on real drafts | None; gain unmeasured |
-| explaining-derivations, proofreading-paper-writing | Not measured | |
+| reviewing-paper-sources | Planted and documented inconsistencies (R1): bare ~22/24, skill 19/24 vs bare 20/24 on documented defects. Consistency (R2): no gain. Fixed form + checker (R3): same 12 sections in 18/18 reviews. One row per figure (R5b): figure coverage 0.94 vs 0.62 bare | Form and per-float rows merged; reduced 369 → 185 lines without loss and 9% cheaper (R6) |
+| comparing-papers | Planted budget understatements: budget list the agent must answer, **21/24 vs bare 13/24 (p = 0.008)**, replicated on a second day (23 vs 12, C3). Cost: narrower reviews | Merged (C2). A 7-axis answer table did not widen reviews (C3: real non-plant issues 0 vs bare 0.46/run); closed |
+| verifying-bibliography | Planted page shifts: skill = bare = 1.00. Real errors on fresh bibliographies: 0.94 after the given-name check (E2) | Reduced to its script (D4). Main gain: half the bare agent's cost |
+| verifying-proofs | Planted single-step errors: skill 8/8 = bare 8/8 (P1) | Reduced without loss (P2). Lean 4 certification by default: certifies real findings, 0 of 23 false findings certified (L5) |
+| surveying-literature | Recall on hard missing references, five measurements: +4.6 to +18 over bare, the +15 bar met once (B) and never reproduced; persistent loss on references the bare agent lists from memory | Iterations stopped after B5 |
+| proofreading-paper-writing | Coverage of real writing defects on fresh drafts | Fresh-eyes second pass per section, enforced by a script (W5): 0.64 vs bare 0.57, fewer harmful edits, at 2.3x cost |
+| explaining-derivations | Planted false steps and absorbed slips: bare flags 38/40 (X1, X2) | Reduced 316 → 184 lines (X3; two bars missed narrowly, merged by decision). Its dispatch pipeline was never used in 32/32 runs |
+| running-cluster-experiments, using-drac-clusters, collaborating-on-research | 16-21 decision scenarios from real incidents and written skill-blind (S1-S4) | Descriptions rewritten (S2), each cut to ~220 lines (S3) |
 
-## The pattern
+## What holds across skills
 
-1. **On a single planted defect, the bare agent is usually at ceiling.** That held for
-   bibliography page shifts, proof steps, misquoted comparison numbers and internal
-   inconsistencies. With fresh material and a direct prompt, Opus 5.5 recomputes derived numbers,
-   checks claims against tables and looks up references without being told to.
-2. **Prose instructions are often not executed.** Asking the agent to attend to something new
-   (a memory list, an optional Lean step, a closure check) was read and then not applied, in
-   three separate tests.
-3. **Structure the agent must answer is executed, and it is the only change that beat the bare
-   agent on fresh material.** C2's budget list makes the agent answer each entry. It is also the
-   cheapest change measured.
-4. **Several skills could be cut down without loss.** The bibliography skill went to 81 lines and
-   the proof skill to 86, with no loss on the cases they were tuned on (on fresh bibliographies the
-   reduced version later missed its recall bar by one hit). What made a difference was a script or a list the
-   agent had to answer.
+1. **On a single planted defect, the bare agent is usually at ceiling.** Bibliography page shifts, proof steps,
+   misquoted numbers, internal inconsistencies, count slips, absorbed slips in a proof being explained: Opus 5.5 finds
+   them without a skill. Skills rarely raise detection.
 
-## A different question: consistency rather than recall
+2. **Prose instructions to attend to something new are often read and not executed.** A memory list, an optional Lean
+   step, a closure check, a second proofreading pass written as prose, and a checker that the skill named but the agent
+   could not find all showed up in traces as read and then not acted on.
 
-Recall on planted defects was the wrong main measure for a review skill. A review without the
-skill can be effective, but each run picks its own coverage, ordering and severity, and it
-may skip a part. For a reviewing tool used repeatedly by a group, the useful property is a
-standard, complete review that comes out the same way each time. Measuring the skill as a source
-of variance reduction asks "does the review cover the same ground, reach the same findings and
-the same verdict across runs?", not "does it find one more defect?".
+3. **A list the agent must answer item by item works, but only when it lists objects in the paper.** One row per
+   training budget (C2), per figure and table (R5b), per section for a second pass (W5) all moved results. A form that
+   lists generic categories (14 writing categories in W3, 7 comparison axes in C3) was filled honestly with "not
+   stated" and changed nothing. The difference is whether the rows point at things the bare agent would not otherwise
+   look at.
 
-The data already collected gives a first, post-hoc look (located-span agreement between pairs
-of runs on the same case; small samples, not a protocol):
+4. **Most skills can be cut to about half without loss.** Bibliography (D4), proofs (P2), proofreading (W2), reviewing
+   (R6), explaining (X3) and the three process skills (S3), with cases and history moved word for word to
+   `reference/`. The measurable value sat in the scripts, forms and lab-specific rules, not in the narrative. (Line
+   counts overstate the cut when wrapped lines are joined: S3 was 57-70% of the bytes, not half.)
 
-| Data | Arm | Issues per run | Pairwise agreement of findings | Plant outcome identical across runs |
-|---|---|---|---|---|
-| C2 (8 drafts x 3 runs) | budget list (structured) | 1.9 | **0.81** | **8/8 drafts** |
-| | bare | 2.8 | 0.75 | 6/8 |
-| | C1 skill (prose guidance) | 2.8 | 0.61 | 6/8 |
-| C1 test (6 drafts x 3 runs) | skill | 6.1 | 0.71 | |
-| | bare | 6.3 | 0.67 | |
-| R1 (12 cases x 2 runs, full review) | bare | 25.5 (16 to 44 on one draft) | 0.63 | 11/12 |
+5. **Whether a skill loads decides more than what it says.** The process skills loaded in 22 of 48 runs until their
+   descriptions named situations rather than a domain. Then 34 of 48, and the costliest miss (syncing a fix that
+   changes what the arms compare, without asking) went from 0/3 to 3/3 (S2). The research skills already load well:
+   78 of 84 runs with all seven installed together, no confusions, no false loads (T1).
 
-Two readings, both preliminary:
+6. **Where a skill helps most, the bare agent lacks a convention, not competence.** The clearest decision effects are
+   this lab's own rules: ask before changing what is compared, chunk jobs under 24 h, project paths that differ between
+   clusters. General good practice the bare agent already follows.
 
-- The structured version was also the most consistent one: every C2 pair got the same plant
-  outcome in all three runs. The prose-guidance version was the *least* consistent, below the bare
-  agent. So adding guidance to a skill does not by itself make runs more alike; adding structure
-  might.
-- A full review without the skill reaches about two thirds agreement between two runs, and its
-  length varies by a factor of almost three on the same draft. That is the variability a
-  standard review should remove.
+7. **Skills have costs.** Narrower comparison reviews (C2). Higher cost per run for the review and proofreading forms.
+   A collaboration skill's own conventions ("UNVERIFIED" for unchecked state, decisions filed in CLAUDE.md) losing
+   points on a rubric written without them (S1-S3, scenario b8).
 
-## Proposed next protocol: R2, consistency of reviewing-paper-sources
+## How not to fool ourselves (method lessons)
 
-Same material as R1 (disguised, probed drafts), no plants, no web tools, sibling modules off.
+- **Single-scenario effects at 3-12 runs per arm do not reliably replicate.** S1's 24 h-chunk effect (3/3 vs 0/3) and
+  S3's stuck-rsync regression (6/12 vs 11/12, consistent within a day) both vanished on a fresh same-day rerun. Rerun
+  before changing any text for one scenario.
+- **The judge drifts between days** (W3, B5, R6): same prompts, different counts. Re-judge the reference arm the same day.
+- **Judges without full context are wrong in predictable places**: X3's false-gap judge never saw the paper's
+  definitions and marked three correct findings false. Two adjudication batches contradicted each other on
+  near-identical issues (C3).
+- **Check every "refuted" or "false" before relaying it**, and recompute every headline before spending on it. Both
+  caught errors in this series, including two of our own written claims (corrected in place, dated).
 
-- **Arms:** current skill; bare; later possibly a structured version (a fixed checklist whose
-  every item the review must answer: present / absent / not applicable, with the evidence).
-- **Runs:** 4 per arm on 6 drafts (48 runs, about $60).
-- **Measures, all within draft across runs:**
-  1. Coverage: share of a fixed checklist (the skill's "Findings that recur" items, plus the
-     template sections) that each review addresses. Report its mean and its spread.
-  2. Finding stability: pairwise agreement of findings, and the share of findings that appear
-     in at least 3 of 4 runs (the "core").
-  3. Verdict stability: same recommendation and same top-3 concerns across runs.
-  4. Guard: natural errors found (judged arm-blind) must not fall below bare.
-- **Criterion (to be fixed in the protocol):** skill coverage spread and finding-stability
-  better than bare by a margin set before the runs, with the guard met.
+## Open questions
 
-If the current skill is no more consistent than bare, the structured-checklist version is the
-candidate change, in line with point 3 above.
+1. explaining-derivations: drop its unused dispatch pipeline, or make it the default for one-claim jobs?
+2. surveying-literature: the loss on references the bare agent lists from memory is unsolved.
+3. The readability of explaining-derivations' companions, its actual purpose, is unmeasured.
+4. collaborating-on-research: are "UNVERIFIED" and "decisions in CLAUDE.md" the right conventions?
