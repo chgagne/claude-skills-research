@@ -2,7 +2,7 @@
 
 With/without measurements of the research skills, SkillsBench-style: the same task run by the
 bare agent, by the agent with the skill, and by the agent with a skill it wrote for itself,
-each protocol committed before its first scored run. Last updated 2026-11-28 (S4). Dated session
+each protocol committed before its first scored run. Last updated 2026-11-28 (T1). Dated session
 entries (the reasoning behind each step) are in `journal/`, from 2026-10-23.
 
 ## State
@@ -47,6 +47,7 @@ entries (the reasoning behind each step) are in `journal/`, from 2026-10-23.
 | process skills (3) | S2 (`process-skills/PROTOCOL-S2.md`, `RESULTS-S2.md`) | rewritten descriptions (collaborating, drac) vs old vs bare, same day, S1's 16 scenarios + 5 drac with real names | load 34/48 vs 22/48 (collaborating 14 vs 8 /15, drac 9 vs 2 /15); pass 39 / 35 / bare 38; **r5 sync-before-asking 3/3 vs 0/3 vs 0/3**; real names: old drac loads 12/15 (generic 2/15); skill-blind half favours bare (21 vs 16/24, convention clashes on b8): **rule met, merged** (b88d403) |
 | process skills (3) | S3 (`process-skills/PROTOCOL-S3.md`, `RESULTS-S3.md`) | each SKILL.md cut to ~220 lines (57-70% of bytes), cases moved to `reference/`; lean vs live same day, 21 scenarios x 3 | pass 52 vs 57 /63 (bar 54): **criterion 1 missed**; load 55 vs 53, r5 3/3 both, cost $0.153 vs $0.175 met; losses one run each on 7 scenarios; **rerun to 6 runs per arm (amendment 2): pooled 105 vs 111/126, all criteria met, merged** (d40a569); r8 stuck-rsync 6/12 vs 11/12 in drac, flagged; *did not reproduce in S4 (12/12), 2026-11-28* |
 | process skills (3) | S4 (`process-skills/PROTOCOL-S4.md`, `RESULTS-S4.md`) | restore the /home /project /scratch table in lean using-drac-clusters? stuck-rsync scenario (r8, r8n) x {lean, table, live} x 6, same day | lean 12/12, table 10/12, live 10/12: **table not the cause; S3's gap did not reproduce** (noise); not merged; S3 "Watch" line corrected in place |
+| research skills (7) | T1 (`triggering/PROTOCOL-T1.md`, `RESULTS-T1.md`) | all seven installed together; 32 skill-blind prompts (2 direct + 2 indirect per skill, 4 controls) x 3, first Skill call within 4 turns | right skill 78/84, wrong 0, control false loads 0/12, direct 42/42; misses only on indirect prompts, none loaded by turn 4 (survey 9/12, explain 10/12): **no description under the 8/12 bar, no T2** |
 | surveying-literature | A (`surveying-literature/PROTOCOL-A.md`) | 20 test drafts, 6 citations removed each | key non-memory Recall@30: bare 0.40, skill 0.38, self 0.41, script alone 0.05. No gain |
 | surveying-literature | dev loop (`PLAN.md`, `dev_diag.py`) | 10 dev drafts | script variants (`--seedset`, `--rank coupling`, `--angles`) noise only; script-first workflow no gain; **search-method workflow +17 points** on non-memory refs |
 | surveying-literature | B (`PROTOCOL-B.md`) | same 20 test drafts | search-method skill 0.52 vs bare 0.34: **+18.1 (criterion met, McNemar p=0.07)**; without any discard +11.7 (p=0.04, below the 15-point bar) |
