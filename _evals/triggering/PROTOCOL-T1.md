@@ -45,3 +45,11 @@ measurement.
 ## Cost
 
 96 short runs (≤ 4 turns) at ~$0.05-0.15 ≈ $5-15; prompt-writing subagent ≈ $1.
+
+## Amendment 1 (2026-11-28, prompts written, before any run)
+
+- 32 prompts (`private/prompts.json`, sha256 **e9c389e0d19a**), by a skill-blind subagent: 2 direct + 2 indirect per skill, 4 controls;
+  non-empty "acceptable" lists on review_d2, proofs_i1, proofs_i2, compare_i1, compare_i2, survey_i1, explain_i1.
+- Bundle = the seven research skills from main (no research skill changed since X3's merge), frozen in `private/run/bundle`.
+  Folders: ML = an R5 test paper with its figures and .bib; MATH = an X2 dev paper's tex (no plant file).
+- Scorer `private/t1.py` (mechanical: the first Skill call per trace).
