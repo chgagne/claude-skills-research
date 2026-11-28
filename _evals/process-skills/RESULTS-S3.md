@@ -72,3 +72,7 @@ saying so. b5 (cron after MFA) is also lean 2/12 vs live 4/12, low in both. Per 
 27/30, running-cluster 34 vs 35/36, drac 44 vs 49/60.
 
 Batch 2 spend: 126 runs ~$20, judge ~$4.
+
+> **Follow-up (2026-11-28, S4).** The stuck-rsync gap above did not reproduce on a fresh same-day comparison: lean
+> 12/12, lean with the table restored 10/12, pre-S3 text 10/12 (`RESULTS-S4.md`). Read as noise; the SKILL.md "Watch"
+> line was corrected in place.

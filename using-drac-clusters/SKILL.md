@@ -219,4 +219,4 @@ python train.py --seed 3 && dracmon-cell done "seed3" || dracmon-cell fail "seed
 - About to submit >20 tasks without having timed one → calibrate
 - About to report a job's progress from a buffered pipe → you are reading nothing
 
-Measured (S3, `_evals/process-skills/`): this ~220-line text vs the earlier 392-line one, pooled with the other process skills within margin (105 vs 111/126). **Watch:** on a stuck-rsync scenario (D state, offer to wait or stage to $SCRATCH) this text scored 6/12 vs 11/12; cause not identified.
+Measured (S3, `_evals/process-skills/`): this ~220-line text vs the earlier 392-line one, pooled with the other process skills within margin (105 vs 111/126). A stuck-rsync gap seen in S3 (6/12 vs 11/12) did not reproduce in S4 (this text 12/12, the earlier text 10/12, 2026-11-28): noise.
