@@ -39,3 +39,10 @@ Guard met: merge. Guard missed: report, the researcher decides.
 ## Cost
 
 48 runs at ~$0.15 ≈ $7; judge ≈ $1.
+
+## Amendment 1 (2026-11-28, variant built, before any run)
+
+- conv = **6ea50bc** (branch `collab-conventions`): the "Decisions live in the phase docs" paragraph gains the STATUS.md
+  "Decided since last session" line and "one-off decisions do not [go in CLAUDE.md]"; a new paragraph states the
+  last-observed convention with the 5513 example. current = main 3936d0e.
+- Material `private/s5/` (b8 r5 r6 b7 linked from S3), launcher, scorer `score_s5.py` (S1's judge prompt), S1's judge.
