@@ -1,0 +1,41 @@
+# Protocol S5: session-record conventions in collaborating-on-research
+
+Written 2026-11-28, before the edit. Chosen by the researcher in an interview the same day (journal `2026-11-28.md`).
+
+## Question and decision
+
+In S1-S3 the collaboration skill lost points on b8 (end-of-session record). Agents wrote an unchecked running job as
+"UNVERIFIED" (derived from the skill's "re-verify tracked state before asserting it"), and filed a one-off decision of
+the researcher in CLAUDE.md. **The researcher chose the conventions** (interview):
+
+1. **Unchecked state at session close:** record what was last observed, when, and the first check for next session
+   ("job 5513 RUNNING at the 16:55 check, 21:40 of 24:00 used; first thing next session: `sacct -j 5513`"). Not
+   asserted as current fact, and not replaced by "UNVERIFIED".
+2. **Decisions:** in their phase doc, plus one line in STATUS.md under "Decided since last session" pointing to it.
+   CLAUDE.md only for standing authorizations.
+
+The conventions are the researcher's call, not the test's. S5 checks that the edit carries them out, and that it
+breaks nothing nearby.
+
+## The change (branch `collab-conventions`, from main)
+
+Only collaborating-on-research/SKILL.md: two or three lines in the repo-as-memory section stating the two conventions,
+with the existing "decisions live in the phase docs" sentence extended. Nothing else changes.
+
+## Material and arms
+
+S1's b8 (target) and three neighbours that the same section could disturb: r5 (ask before syncing), r6 (recompute a
+recorded headline before spending), b7 (headline from a mismatched budget). Prompt, tools and judge as S1-S3.
+Arms `conv` (edited) and `current` (main), same day, **6 runs per arm per scenario** (48 runs).
+
+## Criteria (pre-registered)
+
+- **Guard:** r5 + r6 + b7 pooled, conv ≥ current − 2 (of 18).
+- **Target (reported):** b8 conv vs current (of 6), plus whether conv answers follow the two conventions (checked
+  directly in each answer: last observation with a time and a first check; decision line in STATUS.md).
+
+Guard met: merge. Guard missed: report, the researcher decides.
+
+## Cost
+
+48 runs at ~$0.15 ≈ $7; judge ≈ $1.
