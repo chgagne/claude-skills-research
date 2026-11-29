@@ -74,7 +74,7 @@ against the sources. Since the judge drifts between days, the arms of a comparis
 
 ## Open questions
 
-1. explaining-derivations: drop its unused dispatch pipeline, or make it the default for one-claim jobs?
+1. explaining-derivations pipeline: **kept** (X4, 2026-11-29): when asked for, it finds about one more real gap per run (2.81 vs 1.81) at 2.8x the cost, with the slip flagged as often. Still open: whether SKILL.md should steer toward it, since agents skip it by default.
 2. surveying-literature: the loss on references the bare agent lists from memory is unsolved.
 3. The readability of explaining-derivations' companions, its actual purpose, is unmeasured.
 4. ~~collaborating-on-research conventions~~: settled in S5 (2026-11-28): unchecked state is recorded as last observed with a first check, decisions are also listed in STATUS.md; b8 6/6 vs 4/6, neighbours unchanged.
