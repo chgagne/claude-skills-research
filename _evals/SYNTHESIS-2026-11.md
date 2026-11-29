@@ -77,4 +77,4 @@ against the sources. Since the judge drifts between days, the arms of a comparis
 1. explaining-derivations: drop its unused dispatch pipeline, or make it the default for one-claim jobs?
 2. surveying-literature: the loss on references the bare agent lists from memory is unsolved.
 3. The readability of explaining-derivations' companions, its actual purpose, is unmeasured.
-4. collaborating-on-research: are "UNVERIFIED" and "decisions in CLAUDE.md" the right conventions?
+4. ~~collaborating-on-research conventions~~: settled in S5 (2026-11-28): unchecked state is recorded as last observed with a first check, decisions are also listed in STATUS.md; b8 6/6 vs 4/6, neighbours unchanged.
