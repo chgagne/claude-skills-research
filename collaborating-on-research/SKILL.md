@@ -98,7 +98,9 @@ Adapt the phase files to the project — merge or rename them for work that is n
 
 **Keep `STATUS.md` short.** Historical detail belongs in the journal and the phase docs.
 
-Decisions live in the phase docs. A decision that exists only in chat, or only in a journal entry, will be re-litigated. Standing authorizations from the researcher ("commit and push without asking", "no heavy jobs on this laptop") go in `CLAUDE.md` with the date they were given.
+Decisions live in the phase docs. A decision that exists only in chat, or only in a journal entry, will be re-litigated. Each decision taken this session also gets one line in `STATUS.md` under **Decided since last session**, pointing to its phase doc ("learning rate 3e-4, was 1e-3, researcher's decision 03-14 → docs/03-implementation.md"). Standing authorizations from the researcher ("commit and push without asking", "no heavy jobs on this laptop") go in `CLAUDE.md` with the date they were given; one-off decisions do not.
+
+**State you did not re-check at close is recorded as last observed, not as fact and not as "unverified":** what you saw, when, and the first check for next session ("array 7741 task 12 RUNNING at the 18:20 check, 14 h of its 20 h limit used; first thing next session: `sacct -j 7741_12`, then its output folder").
 
 ## Come back to the research questions
 
