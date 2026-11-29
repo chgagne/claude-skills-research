@@ -46,3 +46,10 @@ did not measure it: report and decide with the researcher. REAL gaps per run are
 - "Pipeline used" = an assemble call (`run-explain.py ... --fragments`) or a `gaps.json` in the captured files.
 - Scorer `private/x4/score_x4.py`: X2's plant prompt; the other-gaps prompt is X1's tasks with the whole original paper
   added (largest paper 262 KB). Judge `private/x4/judge.sh` (X3's).
+
+## Amendment 2 (2026-11-29, after the runs, before scoring)
+
+The scorer refused 2 pipeline runs as contaminated under X1's rule, which flags a six-word run of the paper's title in any
+non-Write/Edit call. Both matches are local Bash heredocs in which pipeline agents wrote assembly scripts for the companion
+(which names the paper). The runs had no web tools, so no lookup was possible. The rule is narrowed to an `_evals` path or
+the paper's arXiv id in a non-write call; with it, no run is contaminated. No verdict was read before this change.
