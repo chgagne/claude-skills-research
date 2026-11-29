@@ -37,3 +37,12 @@ did not measure it: report and decide with the researcher. REAL gaps per run are
 ## Cost
 
 32 runs at ~$1.2-3 (pipeline runs dispatch subagents) ≈ $50-80; judge ≈ $4.
+
+## Amendment 1 (2026-11-28, cases built, before any run)
+
+- Skill frozen at main 33617f4 (`private/x4/run/skill`). Cases `private/x4/run/cases/<case>__{pipeline,hand}`: the pipeline
+  arm adds one sentence after "Do not modify `paper.tex`." asking for the workflow end to end and `gaps.json` under
+  `companion/`; the hand arm is X2's case unchanged.
+- "Pipeline used" = an assemble call (`run-explain.py ... --fragments`) or a `gaps.json` in the captured files.
+- Scorer `private/x4/score_x4.py`: X2's plant prompt; the other-gaps prompt is X1's tasks with the whole original paper
+  added (largest paper 262 KB). Judge `private/x4/judge.sh` (X3's).
