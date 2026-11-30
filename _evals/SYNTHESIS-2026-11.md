@@ -23,7 +23,7 @@ against the sources. Since the judge drifts between days, the arms of a comparis
 | verifying-proofs | Planted single-step errors: skill 8/8 = bare 8/8 (P1) | Reduced without loss (P2). Lean 4 certification by default: certifies real findings, 0 of 23 false findings certified (L5) |
 | surveying-literature | Recall on hard missing references, five measurements: +4.6 to +18 over bare, the +15 bar met once (B) and never reproduced; persistent loss on references the bare agent lists from memory | Iterations stopped after B5 |
 | proofreading-paper-writing | Coverage of real writing defects on fresh drafts | Fresh-eyes second pass per section, enforced by a script (W5): 0.64 vs bare 0.57, fewer harmful edits, at 2.3x cost |
-| explaining-derivations | Planted false steps and absorbed slips: bare flags 38/40 (X1, X2) | Reduced 316 → 184 lines (X3; two bars missed narrowly, merged by decision). Its pipeline script crashed in every eval run (missing `_shared` in the scaffold, found 2026-11-29); a hand-run subagent + ledger workflow found more real gaps (X4) |
+| explaining-derivations | Planted false steps and absorbed slips: bare flags 38/40 (X1, X2) | Reduced 316 → 184 lines (X3; two bars missed narrowly, merged by decision). Pipeline kept (X6, tool working): the fresh-context subagent adds +0.6 real gaps, fewer false ones, 1.5x cost; X3-X5 had run with the script crashing |
 | running-cluster-experiments, using-drac-clusters, collaborating-on-research | 16-21 decision scenarios from real incidents and written skill-blind (S1-S4) | Descriptions rewritten (S2), each cut to ~220 lines (S3) |
 
 ## What holds across skills
@@ -74,7 +74,7 @@ against the sources. Since the judge drifts between days, the arms of a comparis
 
 ## Open questions
 
-1. explaining-derivations pipeline: **the tool itself is unmeasured.** Its script crashed in every X3-X5 run (the scaffold lacked `_shared`, found 2026-11-29). A hand-run version (one subagent, ledger written by hand) found about one more real gap per run (2.81 vs 1.81, X4). A rerun with the library installed is needed.
+1. explaining-derivations pipeline: **kept, measured with the tool working (X6, 2026-11-30).** Agents use the tool by default (13/16) but write the expansion themselves; dispatching the fresh-context subagent adds +0.6 real gaps (2.25 vs 1.62) with fewer false ones (0.38 vs 0.56) at 1.5x cost. Open: should SKILL.md insist on the subagent? (X3-X5 ran with the script crashing, found 2026-11-29.)
 2. surveying-literature: the loss on references the bare agent lists from memory is unsolved.
 3. The readability of explaining-derivations' companions, its actual purpose, is unmeasured.
 4. ~~collaborating-on-research conventions~~: settled in S5 (2026-11-28): unchecked state is recorded as last observed with a first check, decisions are also listed in STATUS.md; b8 6/6 vs 4/6, neighbours unchanged.

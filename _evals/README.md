@@ -2,7 +2,7 @@
 
 With/without measurements of the research skills, SkillsBench-style: the same task run by the
 bare agent, by the agent with the skill, and by the agent with a skill it wrote for itself,
-each protocol committed before its first scored run. Last updated 2026-11-29 (X5). Dated session
+each protocol committed before its first scored run. Last updated 2026-11-30 (X6). Dated session
 entries (the reasoning behind each step) are in `journal/`, from 2026-10-23.
 
 ## State
@@ -51,6 +51,7 @@ entries (the reasoning behind each step) are in `journal/`, from 2026-10-23.
 | collaborating-on-research | S5 (`process-skills/PROTOCOL-S5.md`, `RESULTS-S5.md`) | session-record conventions chosen by the researcher (decisions also listed in STATUS; unchecked state as last observed + first check); b8 + r5 r6 b7 x 6, same day | guard 18/18 = 18/18; b8 6/6 vs 4/6, both conventions followed 6/6; a first launch with b8-specific examples aborted and fixed: **merged** |
 | explaining-derivations | X4 (`explaining-derivations/PROTOCOL-X4.md`, `RESULTS-X4.md`) | pipeline asked for vs hand-written, skill in both, X2's 8 cases x 2, same day; other-gaps judge given the whole paper | pipeline used 16/16; slip flagged 16/16 both; REAL gaps 2.81 vs 1.81, FALSE 0.38 vs 0.19 (margin 0.25); $2.93 vs $1.04: **keep** (rule: keep if not worse); *corrected 2026-11-29: the tool crashed in every run, so this compares a hand-run subagent + ledger workflow, not the tool (X5)* |
 | explaining-derivations | X5 (`explaining-derivations/PROTOCOL-X5.md`, `RESULTS-X5.md`) | pipeline as default for numbered results, steered vs current, usual prompt, X2's 8 cases x 2 | criteria met on paper (gaps.json 15/16) but no subagent ran: **`run-explain.py` crashed in every X3-X5 run (scaffold lacked `_shared`)**; not merged; X3/X4 claims corrected in place |
+| explaining-derivations | X6 (`explaining-derivations/PROTOCOL-X6.md`, `RESULTS-X6.md`) | X4 rerun with `_shared` installed (dev gate: tool runs end to end in the sandbox); pipeline asked for vs usual prompt, X2's 8 cases x 2 | tool assembled 16/16, 0 tracebacks; REAL 2.25 vs 1.62, FALSE 0.38 vs 0.56, slip 16/16 both, $2.40 vs $1.56: **keep**. With the tool working the usual prompt uses it 13/16 but never dispatches the subagent: the gain is the fresh-context expander |
 | surveying-literature | A (`surveying-literature/PROTOCOL-A.md`) | 20 test drafts, 6 citations removed each | key non-memory Recall@30: bare 0.40, skill 0.38, self 0.41, script alone 0.05. No gain |
 | surveying-literature | dev loop (`PLAN.md`, `dev_diag.py`) | 10 dev drafts | script variants (`--seedset`, `--rank coupling`, `--angles`) noise only; script-first workflow no gain; **search-method workflow +17 points** on non-memory refs |
 | surveying-literature | B (`PROTOCOL-B.md`) | same 20 test drafts | search-method skill 0.52 vs bare 0.34: **+18.1 (criterion met, McNemar p=0.07)**; without any discard +11.7 (p=0.04, below the 15-point bar) |
@@ -104,7 +105,7 @@ limit; see the usage ceilings below.
 7. explaining-derivations (X3): in 32/32 runs the pipeline (plan, dispatch one subagent per claim,
    assemble with a gap ledger) was never used: agents ran `--plan-only` and wrote the companion by hand.
    *Corrected 2026-11-29 (X5): `run-explain.py` crashed with an ImportError in every X3-X5 run, because the scaffold
-   never installed `_shared/latexmath`. The tool has never been measured; X4's "pipeline" was a hand-run workflow.*
+   never installed `_shared/latexmath`. The tool has never been measured; X4's "pipeline" was a hand-run workflow.* *X6 (2026-11-30, tool working): agents use the tool by default (13/16) but skip the subagent; dispatching it adds +0.6 real gaps, fewer false ones, 1.5x cost. Kept.*
    Everything X1-X3 measured is the SKILL.md text. Whether to drop the pipeline or make it the default for
    one-claim jobs is open (recorded on the researcher's decision, 2026-11-22).
 
