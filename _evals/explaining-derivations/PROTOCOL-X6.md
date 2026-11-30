@@ -48,4 +48,4 @@ Dev ~$4; test 32 runs ≈ $50-80; judge ≈ $5.
   were dispatched; `--fragments` assembly completed (exit 0, PDF built, the tool's `gaps.json`); 0 tracebacks; no fetch.
   Observed: the tool attached the lemma to the wrong proof, and the agent worked around it by assembling from a local excerpt
   of the paper (lines 1-909 + 1107-1111). This is a tool limitation, recorded for the results.
-- Expected cost per pipeline run is about $5 rather than $3: the test may reach ~$95. Within the series ceiling, noted.
+- Expected cost per pipeline run is about $5 rather than $3: the test may reach ~$95, above the ~$60 quoted to the researcher and the usual $80 per series. Flagged to the researcher when the test was launched; the campaign can be stopped between cases.
