@@ -33,3 +33,9 @@ Both met: merge. 1 not met: the rule is not executed; report, do not merge. Repo
 ## Cost
 
 32 runs; if the steering works, ~16 × $2.9 + 16 × $1.1 ≈ $64; judge ≈ $5.
+
+## Amendment 1 (2026-11-29, variant built, before any run)
+
+- steered = **4abd0f6** (one paragraph at the top of "Run it": the default rule for numbered results, with X4's numbers);
+  current = main 7dc46a6. Cases = X4's hand-arm cases (X2's usual prompt; no mention of the pipeline or gaps.json).
+- Material `private/x5/`; launcher and scorer `score_x5.py` derived from X4's (same judges, same narrowed contamination rule).
