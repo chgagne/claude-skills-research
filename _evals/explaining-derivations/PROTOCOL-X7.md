@@ -35,3 +35,12 @@ Both met: merge. 1 missed: the line is not executed; report, do not merge. Repor
 ## Cost
 
 ~16 × $2.4 + 16 × $1.6 ≈ $64; dev ~$5; judge ~$5.
+
+## Amendment 1 (2026-11-30, dev gate passed, before any test run)
+
+- subagent = **f03b93a** (one paragraph after phase 2's text); current = main 1419ef3; `_shared` = X6's frozen copy
+  (unchanged since 4ad19f4). Cases = X6's usual-prompt cases (scaffold installs `_shared`; no mention of subagents).
+- Dev gate (X1's d2_algebra, usual prompt, $4.37): the tool planned and wrote requests, 2 subagents were dispatched with the
+  request, and `--fragments` assembly ran. One traceback in the trace: the agent's own ad-hoc `import sympy` check (sympy
+  is absent in the sandbox), not the tool. The tool outputs are clean. The scorer's traceback check is scoped to
+  `run-explain.py` outputs.
