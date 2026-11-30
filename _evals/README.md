@@ -2,7 +2,7 @@
 
 With/without measurements of the research skills, SkillsBench-style: the same task run by the
 bare agent, by the agent with the skill, and by the agent with a skill it wrote for itself,
-each protocol committed before its first scored run. Last updated 2026-11-30 (X6). Dated session
+each protocol committed before its first scored run. Last updated 2026-11-30 (X7). Dated session
 entries (the reasoning behind each step) are in `journal/`, from 2026-10-23.
 
 ## State
@@ -52,6 +52,7 @@ entries (the reasoning behind each step) are in `journal/`, from 2026-10-23.
 | explaining-derivations | X4 (`explaining-derivations/PROTOCOL-X4.md`, `RESULTS-X4.md`) | pipeline asked for vs hand-written, skill in both, X2's 8 cases x 2, same day; other-gaps judge given the whole paper | pipeline used 16/16; slip flagged 16/16 both; REAL gaps 2.81 vs 1.81, FALSE 0.38 vs 0.19 (margin 0.25); $2.93 vs $1.04: **keep** (rule: keep if not worse); *corrected 2026-11-29: the tool crashed in every run, so this compares a hand-run subagent + ledger workflow, not the tool (X5)* |
 | explaining-derivations | X5 (`explaining-derivations/PROTOCOL-X5.md`, `RESULTS-X5.md`) | pipeline as default for numbered results, steered vs current, usual prompt, X2's 8 cases x 2 | criteria met on paper (gaps.json 15/16) but no subagent ran: **`run-explain.py` crashed in every X3-X5 run (scaffold lacked `_shared`)**; not merged; X3/X4 claims corrected in place |
 | explaining-derivations | X6 (`explaining-derivations/PROTOCOL-X6.md`, `RESULTS-X6.md`) | X4 rerun with `_shared` installed (dev gate: tool runs end to end in the sandbox); pipeline asked for vs usual prompt, X2's 8 cases x 2 | tool assembled 16/16, 0 tracebacks; REAL 2.25 vs 1.62, FALSE 0.38 vs 0.56, slip 16/16 both, $2.40 vs $1.56: **keep**. With the tool working the usual prompt uses it 13/16 but never dispatches the subagent: the gain is the fresh-context expander |
+| explaining-derivations | X7 (`explaining-derivations/PROTOCOL-X7.md`, `RESULTS-X7.md`) | SKILL.md line: hand each request to a subagent; usual prompt, X6's cases x 2, same day | dispatched 16/16 (current 0/16); FALSE 0.69 vs 0.31 (margin 0.25): **guard missed, not merged**; REAL 1.56 vs 1.44; **X6's subagent advantage did not replicate**; one case timed out in both arms (sensitivity: same verdict) |
 | surveying-literature | A (`surveying-literature/PROTOCOL-A.md`) | 20 test drafts, 6 citations removed each | key non-memory Recall@30: bare 0.40, skill 0.38, self 0.41, script alone 0.05. No gain |
 | surveying-literature | dev loop (`PLAN.md`, `dev_diag.py`) | 10 dev drafts | script variants (`--seedset`, `--rank coupling`, `--angles`) noise only; script-first workflow no gain; **search-method workflow +17 points** on non-memory refs |
 | surveying-literature | B (`PROTOCOL-B.md`) | same 20 test drafts | search-method skill 0.52 vs bare 0.34: **+18.1 (criterion met, McNemar p=0.07)**; without any discard +11.7 (p=0.04, below the 15-point bar) |
