@@ -37,3 +37,15 @@ is checked for tracebacks before scoring (the X5 lesson).
 ## Cost
 
 Dev ~$4; test 32 runs ≈ $50-80; judge ≈ $5.
+
+## Amendment 1 (2026-11-30, dev gate passed, before any test run)
+
+- Frozen: skill = main 4ad19f4, `_shared` from the same commit (`private/x6/run/_shared`). Every case scaffold
+  installs it into the sandbox's `~/.claude/skills/_shared`.
+- Gate 1 (local, HOME = scratch folder with only `_shared`): `--plan-only` planned the paper (72 claims, 675 inference
+  steps), with no traceback.
+- Gate 2 (sandbox, X1's d2_algebra, 1 run, $4.93): `run-explain.py` planned and wrote the expansion request; two subagents
+  were dispatched; `--fragments` assembly completed (exit 0, PDF built, the tool's `gaps.json`); 0 tracebacks; no fetch.
+  Observed: the tool attached the lemma to the wrong proof, and the agent worked around it by assembling from a local excerpt
+  of the paper (lines 1-909 + 1107-1111). This is a tool limitation, recorded for the results.
+- Expected cost per pipeline run is about $5 rather than $3: the test may reach ~$95. Within the series ceiling, noted.
