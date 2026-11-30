@@ -164,7 +164,7 @@ A question for the user, never an install. The `.tex` is written, the run exits
 
 - **This 180-line SKILL.md vs the earlier 316-line one (X3):** slip flagged 16/16 vs 16/16, PDF 16/16,
   real gaps 2.06 vs 1.69; FALSE gaps 0.44 vs 0.25 and $1.23 vs $1.21 missed their bars narrowly (merged on
-  the researcher's decision). In 32/32 runs the companion was written by hand: no dispatch.
+  the researcher's decision). (The pipeline script could not run in those evals, which lacked `_shared`; corrected 2026-11-29.)
 
 Every dispatch run so far found defects only the compiled pages showed:
 `reference/development-history.md`.

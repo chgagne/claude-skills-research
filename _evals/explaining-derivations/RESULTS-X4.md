@@ -6,6 +6,13 @@ the whole original paper for the first time.
 
 ## Verdict
 
+> **Correction (2026-11-29, found in X5).** The skill's `run-explain.py` crashed with an ImportError in every run of
+> this protocol (the scaffold never installed `_shared/latexmath`). So the "pipeline" arm did not use the tool's
+> request/assemble path. Asked for the pipeline, the agents dispatched a subagent themselves and wrote the gap ledger by
+> hand. The numbers below compare that hand-run workflow with a single-pass companion, and they stand as such. They do not
+> measure the tool. The "keep" decision rests on the hand-run workflow. See `RESULTS-X5.md`.
+
+
 **Keep the pipeline. It is not worse, and it finds more real gaps.** When the prompt asks for it, the agent really uses
 it (16/16 runs: subagent dispatched, `gaps.json` written). Its companions flag the planted slip as often (16/16 both) and
 raise about one more gap per run that the judge, reading the whole paper, confirms in the original: 2.81 vs 1.81 per run.

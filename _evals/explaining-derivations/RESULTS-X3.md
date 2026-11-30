@@ -6,6 +6,13 @@ contamination). Judged with X2's prompts (Sonnet, double-judged; 0 plant flips).
 
 ## Verdict
 
+> **Correction (2026-11-29, found in X5).** "Neither arm ever used the pipeline" is wrong as a statement about the
+> agents. The eval scaffold never installed the skill's shared library (`_shared/latexmath`), so `run-explain.py` crashed
+> with an ImportError in 31 of the 32 runs that called it. The agents fell back to writing by hand because the tool could
+> not run. The reduction verdict below is unaffected: both arms ran with the same broken script, so the comparison of the
+> two SKILL.md texts stands. See `RESULTS-X5.md`.
+
+
 **Two criteria missed, both narrowly, so no automatic merge; the researcher decides.** The lean skill
 flags every slip (16/16, same as live), builds every document (16/16), and raises as many real gaps. It
 raises 3 more gaps judged FALSE over 16 runs (7 vs 4; bar 6), and costs $0.02 more per run ($1.23 vs
