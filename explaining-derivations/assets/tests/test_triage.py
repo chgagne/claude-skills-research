@@ -180,6 +180,31 @@ class TestTriage(unittest.TestCase):
         self.assertNotIn("claim/thm:main_restated", planned)
         self.assertIn("claim/thm:main", planned)
 
+    def test_a_claim_proved_twice_is_planned_with_its_first_proof(self):
+        """A second, later proof bound to the same claim must not replace the first.
+
+        Measured on a real draft: four appendix proofs fell back to adjacency onto the
+        last stated lemma, and the request carried the fourth, a proof of another theorem.
+        """
+        led = dict(LEDGER)
+        led["proofs"] = LEDGER["proofs"] + [
+            {"id": "proof/lem:aux#2", "claim_id": "claim/lem:aux", "attachment": "adjacent",
+             "structure": {"is_induction": False, "base_case": {"verdict": "n/a"},
+                           "cases": [], "hedges": [], "qed_present": True},
+             "source": {"start": 200, "end": 210}}]
+        row = next(r for r in T.plan(led) if r["claim_id"] == "claim/lem:aux")
+        self.assertEqual(row["proof_id"], "proof/lem:aux")
+
+    def test_a_proof_that_names_its_claim_beats_an_adjacent_one(self):
+        led = dict(LEDGER)
+        led["proofs"] = LEDGER["proofs"] + [
+            {"id": "proof/lem:aux#2", "claim_id": "claim/lem:aux", "attachment": "explicit-arg",
+             "structure": {"is_induction": False, "base_case": {"verdict": "n/a"},
+                           "cases": [], "hedges": [], "qed_present": True},
+             "source": {"start": 200, "end": 210}}]
+        row = next(r for r in T.plan(led) if r["claim_id"] == "claim/lem:aux")
+        self.assertEqual(row["proof_id"], "proof/lem:aux#2")
+
     def test_a_claim_with_no_proof_is_not_planned(self):
         led = dict(LEDGER, proofs=[p for p in LEDGER["proofs"]
                                    if p["claim_id"] != "claim/cor:iso"])

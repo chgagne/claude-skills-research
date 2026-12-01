@@ -113,6 +113,34 @@ class TestProofAttachment(unittest.TestCase):
         self.assertEqual(ps[0].attachment, "adjacent")
         self.assertEqual(ps[0].claim_id, "claim/l1")
 
+    def test_a_proof_heading_names_its_claim(self):
+        """Appendix proofs are often introduced by a heading, not an optional argument."""
+        text = PREAMBLE + "\n" + "\n".join([
+            r"\begin{thm}\label{t1} A \end{thm}",
+            r"\begin{lem}\label{l1} B \end{lem}",
+            r"\begin{proof} proof of the lemma \end{proof}",
+            r"\subsection*{Proof of Theorem \ref{t1}}",
+            r"\begin{proof} proof of the theorem \end{proof}",
+        ])
+        cs = E.extract_claims(text, E.theorem_registry(text))
+        ps, _ = E.attach_proofs(cs, text)
+        self.assertEqual(ps[0].claim_id, "claim/l1")
+        self.assertEqual(ps[1].claim_id, "claim/t1",
+                         "adjacency would have bound the appendix proof to the lemma")
+        self.assertEqual(ps[1].attachment, "heading")
+
+    def test_a_proof_mention_before_a_later_claim_does_not_capture_its_proof(self):
+        text = PREAMBLE + "\n" + "\n".join([
+            r"\begin{thm}\label{t1} A \end{thm}",
+            r"We give the proof of Theorem \ref{t1} in the appendix.",
+            r"\begin{lem}\label{l1} B \end{lem}",
+            r"\begin{proof} body \end{proof}",
+        ])
+        cs = E.extract_claims(text, E.theorem_registry(text))
+        ps, _ = E.attach_proofs(cs, text)
+        self.assertEqual(ps[0].claim_id, "claim/l1")
+        self.assertEqual(ps[0].attachment, "adjacent")
+
     def test_orphan_proof_is_reported_not_guessed(self):
         text = PREAMBLE + "\n" + r"\begin{proof} body \end{proof}"
         cs = E.extract_claims(text, E.theorem_registry(text))
