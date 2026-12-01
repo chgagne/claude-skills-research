@@ -313,23 +313,40 @@ def attach_proofs(claims, text):
         if c.number:
             by_num[(c.kind, c.number)] = c
 
+    def resolve(m):
+        printed, ref, num = m.group(1), m.group(2), m.group(3)
+        if ref and ref in by_label:
+            return by_label[ref]
+        if num:
+            key = ((printed or "").lower(), num)
+            if key in by_num:
+                return by_num[key]
+            hits = [c for (k, n), c in by_num.items() if n == num]
+            if len(hits) == 1:
+                return hits[0]
+        return None
+
     proofs, diags = [], []
     for i, sp in enumerate(spans):
         claim, how = None, None
         if sp.arg:
             m = _PROOF_OF.search(sp.arg)
             if m:
-                printed, ref, num = m.group(1), m.group(2), m.group(3)
-                if ref and ref in by_label:
-                    claim, how = by_label[ref], "explicit-arg"
-                elif num:
-                    key = ((printed or "").lower(), num)
-                    if key in by_num:
-                        claim, how = by_num[key], "explicit-arg"
-                    else:
-                        hits = [c for (k, n), c in by_num.items() if n == num]
-                        if len(hits) == 1:
-                            claim, how = hits[0], "explicit-arg"
+                claim = resolve(m)
+                how = "explicit-arg" if claim else None
+        if claim is None:
+            # Appendix proofs are often introduced by a heading or a sentence instead of an
+            # optional argument: "\subsection*{Proof of Theorem~\ref{thm:main}}". Read only the
+            # text since the previous proof or claim (its last 400 characters), so a mention of
+            # some proof earlier in the paper cannot capture this one. Without this, every such
+            # proof fell through to adjacency and was bound to whatever claim was stated last.
+            gap_start = max([spans[i - 1].end if i else 0] +
+                            [c.source["end"] for c in claims if c.source["end"] <= sp.start])
+            gap = scan[gap_start:sp.start][-400:]
+            found = [resolve(m) for m in _PROOF_OF.finditer(gap)]
+            found = [c for c in found if c is not None]
+            if found:
+                claim, how = found[-1], "heading"
         if claim is None:
             prior = [c for c in claims
                      if c.source["end"] <= sp.start and c.kind in PROVABLE]
