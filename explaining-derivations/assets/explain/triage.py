@@ -44,8 +44,14 @@ def _dependents(ledger):
 def plan(ledger, claims=None, verdicts=None, only_flagged=False, level="grad-ml"):
     """One expansion request per provable claim that has a proof."""
     verdicts = verdicts or {}
-    proofs_by_claim = {p["claim_id"]: p for p in ledger.get("proofs", [])
-                       if p.get("claim_id")}
+    # A claim can carry several proofs (a second proof, or proofs that fell back to adjacency).
+    # Prefer one that names its claim (argument or heading), then the earliest. A plain dict
+    # comprehension kept the *last*, and a request once carried another theorem's proof.
+    named = ("explicit-arg", "heading")
+    proofs_by_claim = {}
+    for p in sorted((p for p in ledger.get("proofs", []) if p.get("claim_id")),
+                    key=lambda p: (p.get("attachment") not in named, (p.get("source") or {}).get("start", 0))):
+        proofs_by_claim.setdefault(p["claim_id"], p)
     steps_by_proof = {}
     for s in ledger.get("steps", []):
         steps_by_proof.setdefault(s.get("proof_id"), []).append(s)
