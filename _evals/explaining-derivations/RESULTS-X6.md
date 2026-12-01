@@ -41,3 +41,9 @@ In the gate run (X1's d2_algebra), the tool attached the lemma to the wrong proo
 local copy of the paper. Not seen in the 32 test runs' outcomes (all assembled cleanly), but worth a ticket.
 
 Spend: 32 runs ~$63, dev gate ~$5, judge ~$5.
+
+> **Note (2026-11-30, after the wrong-proof fix).** In one of the 8 cases, x2_d2_a, the tool attached no proof to the target
+> claim (`thm: M estimation`): its appendix proof, introduced by a `\subsection*{Proof of Theorem \ref{...}}` heading,
+> had been bound to another lemma. On that case the pipeline path could not plan the target, and agents had to work
+> around it. The other 7 cases bind identically before and after the fix (checked). The verdict is unchanged in
+> direction; that case's pipeline-arm runs measured a workaround, not the tool.
