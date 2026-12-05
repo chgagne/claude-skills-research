@@ -27,6 +27,7 @@ long document reuses its letters, and a monograph that declares
 `$\\alpha \\in [0,1]$` on page 12 for a convex combination and opens a proof on
 page 300 with *"for any `$\\alpha \\in (0,1)$`"* means the second one there.
 """
+import functools
 import re
 
 from .tokenize import math_spans
@@ -287,6 +288,21 @@ _DECORATION = r"(?:_\{[^{}]*\}|_[A-Za-z0-9]|\^\{[^{}]*\}|\^[A-Za-z0-9]|')*"
 _COMPANIONS = r"(?:\s*,\s*\$?\s*\\?[A-Za-z]+" + _DECORATION + r"\$?){0,4}\s*"
 
 
+@functools.lru_cache(maxsize=4096)
+def _declaration_patterns(symbol):
+    """The compiled declaration patterns for `symbol`: structured kinds first, then prose.
+
+    Compiled once per symbol. Built inline, every symbol x passage x kind compiled a
+    fresh pattern, overflowing `re`'s 512-entry cache: 141k compiles and ~40 s of CPU
+    on one 262 KB paper, enough to stall a sandboxed run (X7, x2_d1_b).
+    """
+    esc = _TOKEN_START + re.escape(symbol) + _DECORATION + _COMPANIONS
+    return tuple([(kind, re.compile(esc + r"\s*(?:\$?\s*)?" + pat.pattern))
+                  for kind, pat in _DECLARED]
+                 + [(kind, re.compile(tmpl % esc, re.I))
+                    for kind, tmpl in _PROSE_DECLARED])
+
+
 def _find_declaration(text, symbol, start, end):
     """A declaration of `symbol` between `start` and `end`, or `None`.
 
@@ -297,13 +313,8 @@ def _find_declaration(text, symbol, start, end):
     nothing to look behind at, so the subscript is read as the declared symbol
     again -- the exact bug the guard exists to stop.
     """
-    esc = _TOKEN_START + re.escape(symbol) + _DECORATION + _COMPANIONS
-    for kind, pat in _DECLARED:
-        m = re.compile(esc + r"\s*(?:\$?\s*)?" + pat.pattern).search(text, start, end)
-        if m:
-            return kind, m.start(), m.end()
-    for kind, tmpl in _PROSE_DECLARED:
-        m = re.compile(tmpl % esc, re.I).search(text, start, end)
+    for kind, rx in _declaration_patterns(symbol):
+        m = rx.search(text, start, end)
         if m:
             return kind, m.start(), m.end()
     return None
@@ -311,14 +322,9 @@ def _find_declaration(text, symbol, start, end):
 
 def declarations_in(text, symbol, start, end):
     """Every declaration of `symbol` in `[start, end)`, in source order."""
-    esc = _TOKEN_START + re.escape(symbol) + _DECORATION + _COMPANIONS
     out = []
-    for kind, pat in _DECLARED:
-        for m in re.compile(esc + r"\s*(?:\$?\s*)?"
-                            + pat.pattern).finditer(text, start, end):
-            out.append((m.start(), kind, m.start(), m.end()))
-    for kind, tmpl in _PROSE_DECLARED:
-        for m in re.compile(tmpl % esc, re.I).finditer(text, start, end):
+    for kind, rx in _declaration_patterns(symbol):
+        for m in rx.finditer(text, start, end):
             out.append((m.start(), kind, m.start(), m.end()))
     out.sort()
     return out
