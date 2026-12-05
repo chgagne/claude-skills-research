@@ -98,6 +98,8 @@ Six clusters measured side by side, and why each rule below exists: `reference/c
 - **Some clusters have no CPU partitions:** stage CPU-only work on another cluster.
 - **Fractional GPUs:** MIG slices (`_1g.`/`_3g.`) are partitions of a card; **`shard:`** is a time-shared card, wrong for timing benchmarks.
 - **Inode quotas differ by four orders of magnitude** (250K vs 105M); check per cluster.
+- **Trillium is different:** whole-node CPU jobs (192 cores), 1 or 4 GPUs only, separate CPU and
+  GPU login hosts *and Slurm controllers*, 15-min minimum on `compute`. Table: `reference/cluster-differences.md`.
 
 **Some clusters set up Slurm only in a LOGIN shell.** Symptom over `ssh <cluster> 'cmd'`:
 `bash: line 1: sinfo: command not found`, with `$CC_CLUSTER`, `$SCRATCH` and `$PROJECT`
@@ -115,8 +117,8 @@ empty `$SCRATCH` is especially dangerous: `"$SCRATCH/data"` silently becomes `/d
 Always run `sacctmgr`; never copy an account string between projects *or clusters*.
 
 **Never construct user paths — use `$HOME` and `$SCRATCH`.** Some clusters shard both
-by first letter (`/home/<u>/$USER`). `$PROJECT` is not set; get the project path from
-`diskusage_report` or `ls /project/`.
+by first letter (`/home/<u>/$USER`). `$PROJECT` is unset or, on Trillium, a placeholder
+path; get the project path from `diskusage_report`, `ls /project/` or `~/links/projects/`.
 
 **GPU gres strings are NOT consistent across clusters — always read them from `sinfo -h -o "%G"`.**
 A copied `--gpus=` string fails; a MIG slice gives a sliver of a card. Ask for a whole GPU explicitly.
@@ -129,7 +131,8 @@ is impossible, not slow; checkpoint and requeue. `sinfo -h -o "%P %l"` is author
 
 `/home`: code, small, backed up. `/project`: shared, backed up, **file-count quota
 (~500K)**. `/scratch`: large, **not backed up, purged** (~60 days). Put re-fetchable
-and high-file-count data on `/scratch`. Details: `reference/cluster-differences.md`.
+and high-file-count data on `/scratch`. **On some clusters (Trillium) `/home` and `/project` are
+read-only inside jobs**: write outputs and checkpoints to `$SCRATCH`. Details: `reference/cluster-differences.md`.
 
 **Copying into `/project` must preserve group ownership:**
 
@@ -201,6 +204,7 @@ python train.py --seed 3 && dracmon-cell done "seed3" || dracmon-cell fail "seed
 - Assuming every cluster has CPU partitions: GPU-only clusters reject CPU work
 - Assuming `--time=48:00:00` will just queue slowly: unsubmittable on a `b3`-capped cluster
 - Hardcoding `/home/$USER`: wrong on sharded homes; use `$HOME`
+- Writing checkpoints to `$HOME` or `/project` from a Trillium job: read-only there, the job dies
 - `--time` just over a bucket boundary: scarcer partition, far longer queue
 - `rsync` into `/project` without `--no-g --no-p`: collaborators locked out
 - Judging `/project` headroom by disk space: the file-count quota hits first

@@ -60,6 +60,34 @@ inference, wrong for a benchmark you intend to time.
 105M on another, because they are not the same filesystem. A pipeline that is
 fine on one will wedge a group's quota on another.
 
+### Trillium: a large-job cluster with its own rules
+
+Measured 2026-12-05 (sinfo, diskusage_report, one CPU and one GPU smoke job), plus the
+Trillium Quickstart. Trillium (SciNet) is built for large parallel jobs and breaks
+several habits formed on the general-purpose clusters:
+
+| | Trillium |
+|---|---|
+| Login hosts | **two**: `trillium.alliancecan.ca` (CPU) and `trillium-gpu.alliancecan.ca` (GPU); separate MFA sockets |
+| Slurm | **separate controllers per subcluster**: a GPU job is invisible to `squeue` on the CPU login node; submit from the matching host |
+| Account | `def-x` with **no `_cpu`/`_gpu` suffix**; RAC accounts are picked by default when present |
+| CPU scheduling | **whole 192-core nodes only**; `--mem` ignored (you get the node) |
+| GPU scheduling | `--gpus-per-node=1` (quarter node: 24 cores, ~188 GiB) or `=4` (whole node); 2 or 3 rejected; no MIG. Do not name the partition: the scheduler routes `compute` vs `compute_full_node` |
+| Partitions | `compute` (15 min minimum, 24 h maximum), `debug` (CPU 1 h; GPU 2 h for 1 GPU) |
+| Minimum walltime | **15 minutes** on `compute`: a 5-minute test is rejected at submission; use `--partition=debug` |
+| `/home`, `/project` | **read-only inside jobs**; jobs write to `$SCRATCH` and should be submitted from it |
+| `$PROJECT` | set, but to a **placeholder** (`/your.group.does.not.have.a.project.allocation…`) when the group has no RAC; real paths are in `~/links/projects/` |
+| Quotas | `/home` 100 GB / 1M files, `/project` 1 TB / 2M, `/scratch` 25 TB / 10M, no purge yet |
+| Local disk | none; `$SLURM_TMPDIR` is a RAM disk (`/dev/shm`) |
+| Internet | none from compute nodes |
+| Job environment | the sbatch wrapper adds `--export=NONE --get-user-env`: load modules inside the script |
+| Interactive | `debugjob` (CPU: 1 node, 1 h; GPU: `debugjob -g 1`), `jobperf <id>` for a live view |
+
+Habits that fail there: requesting `--cpus-per-task=4` for a small CPU job (you are billed
+192 cores), writing checkpoints under `$HOME` or `/project` (permission denied mid-job), and
+trusting `$PROJECT`. Small CPU work belongs on a general-purpose cluster, or must be packed
+to fill a node.
+
 ### Some clusters set up Slurm only in a LOGIN shell
 
 On most clusters `ssh <cluster> 'sinfo'` just works. On at least one it does not,
@@ -106,8 +134,8 @@ tamia            HOME=/home/<u>/$USER      SCRATCH=/scratch/<u>/$USER
 ```
 
 `ls /scratch/$USER` on TamIA returns `No such file or directory`. (`$PROJECT` is
-not set on any of them — get the project path from `diskusage_report` or `ls
-/project/`.)
+not set on any of them, and on Trillium it holds a placeholder path — get the project
+path from `diskusage_report`, `ls /project/` or `~/links/projects/`.)
 
 **GPU gres strings are NOT consistent across clusters — always read them from
 `sinfo -h -o "%G"`.** Two clusters, same year, same generation of hardware:

@@ -145,7 +145,8 @@ def load_clusters(conn, cfg: Config, now: float) -> list[ClusterRow]:
             stale=stale,
             data_stale=_is_stale(oks["queue"], cfg.cadence["queue"], now),
             parts_stale=_is_stale(oks["partitions"], cfg.cadence["partitions"], now),
-            status=page.get(c.name.lower()),
+            # "trillium-gpu" is a second login host of Trillium: fall back to "trillium"
+            status=page.get(c.name.lower()) or page.get(c.name.lower().split("-")[0]),
         ))
     return out
 

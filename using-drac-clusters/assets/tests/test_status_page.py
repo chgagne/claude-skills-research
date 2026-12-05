@@ -179,6 +179,12 @@ class Column(unittest.TestCase):
             status_page.refresh(conn, cfg2, 5000.0,
                                 lambda: {"tamia": status_page.StatusEntry("ok", "", None)})
             self.assertIsNotNone(clusters.load_clusters(conn, cfg2, 5100.0)[0].status)
+            # a second login host ("trillium-gpu") shows its cluster's status
+            tri = status_page.StatusEntry("outage", "T", None)
+            status_page.refresh(conn, Config(), 9000.0, lambda: {"trillium": tri})
+            rows = {r.name: r for r in clusters.load_clusters(conn, Config(), 9100.0)}
+            self.assertEqual(rows["trillium-gpu"].status, tri)
+            self.assertEqual(rows["trillium"].status, tri)
             conn.close()
 
 

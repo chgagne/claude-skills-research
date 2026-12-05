@@ -201,6 +201,8 @@ node), and the script exits. A poll that includes usage gets a local limit of at
   daylight-saving changes.
 - Recorded output exists for Narval, Rorqual, Nibi, TamIA, Killarney and Vulcan. **Fir and
   Trillium are not yet tested against a capture.**
+- Trillium's GPU subcluster has its own login host and Slurm controller, so it is a separate
+  default entry, `trillium-gpu` (ssh alias of the same name), next to `trillium` (CPU jobs).
 - The glob fallback cannot read file contents (see Cells).
 
 ## Contributing a capture

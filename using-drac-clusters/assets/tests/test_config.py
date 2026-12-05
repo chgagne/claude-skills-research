@@ -8,7 +8,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 from dracmonlib import config  # noqa: E402
 
-DEFAULT_NAMES = ["narval", "rorqual", "fir", "nibi", "trillium", "tamia", "killarney", "vulcan"]
+DEFAULT_NAMES = ["narval", "rorqual", "fir", "nibi", "trillium", "trillium-gpu", "tamia", "killarney", "vulcan"]
 
 
 def write(text):

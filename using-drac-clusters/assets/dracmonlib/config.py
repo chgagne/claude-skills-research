@@ -6,7 +6,7 @@ import tomllib
 from dataclasses import dataclass, field
 from pathlib import Path
 
-DEFAULT_CLUSTERS = ["narval", "rorqual", "fir", "nibi", "trillium", "tamia", "killarney", "vulcan"]
+DEFAULT_CLUSTERS = ["narval", "rorqual", "fir", "nibi", "trillium", "trillium-gpu", "tamia", "killarney", "vulcan"]
 DEFAULT_CADENCE = {"queue": 300, "cells": 300, "accounting": 900,
                    "usage": 3600, "disk": 3600, "partitions": 3600}
 
