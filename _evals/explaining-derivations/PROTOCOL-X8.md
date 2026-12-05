@@ -56,3 +56,11 @@ X7+X8 numbers (48 runs per arm, same line text, different `_shared`) as a second
 
 ~32 × $2.2 + 32 × $1.3 ≈ $112; dev ~$5; retries ≤ ~$10; judge ~$8. Total ≈ $135. 7-day usage at launch: 10% (ceiling 80%);
 every case runs behind `usage_gate.py --five 0.50 --seven 0.80`.
+
+## Amendment 1 (2026-12-05, dev gate passed, before any test run)
+
+- Dev gate (x2_d1_b, subagent arm, 1 run): 27 turns, 6 min, $1.88, no timeout (X7: 4/4 runs hung at 40 min). The tool
+  planned and assembled (`--fragments`, gaps.json, PDF built), with 0 tracebacks in `run-explain.py` outputs. One subagent
+  was dispatched with the request. The trace holds three tracebacks from the agent's own snippets (`import sympy`, absent
+  from the sandbox; a gaps.json one-liner; an assert in a heredoc), none from the tool. The traceback check stays scoped
+  to the tool's outputs, as in X7.
