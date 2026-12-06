@@ -64,3 +64,13 @@ every case runs behind `usage_gate.py --five 0.50 --seven 0.80`.
   was dispatched with the request. The trace holds three tracebacks from the agent's own snippets (`import sympy`, absent
   from the sandbox; a gaps.json one-liner; an assert in a heredoc), none from the tool. The traceback check stays scoped
   to the tool's outputs, as in X7.
+
+## Amendment 2 (2026-12-05, after the test run, before any scoring or judging)
+
+- Two current-arm runs on x2_d2_a (runs 0 and 1) ended at 12:27 on a network outage: `API Error: Can't reach the API
+  server (ENOTFOUND)`, 1 turn, $0, no document. The retry rule covered only timeouts, so they would have scored as zeros
+  and handed the subagent arm a gain it did not earn.
+- Researcher's decision: an unreachable API is unobserved, like a timeout. The retry and drop rules now apply to both
+  (`launch.sh` `timedout`, `score_x8.py` `UNOBSERVED`). Only these 2 runs are rerun (same frozen arm, ~$4); no other run
+  in either arm matched. Chosen over rerunning the whole case in both arms (~$20) and over dropping it.
+- Decided before any judge output existed; the documents of the other 62 runs had not been read.
