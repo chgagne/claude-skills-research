@@ -107,7 +107,7 @@ review's 10.7%. 10 acceptance criteria, 80 offline tests.
 draft/competitor pairs, each with a training-budget understatement written in other units than
 the competitor's (steps × batch against epochs × dataset). With the budgets section and its
 answer list, 21/24 runs found it; with the previous version of this skill 16/24; without a skill
-13/24 (+33 points, p = 0.008), at slightly lower cost. The extractor listed the planted budget in
+13/24 (+33 points; the gain comes from 4 of the 8 cases, none against), at slightly lower cost. The extractor listed the planted budget in
 5 of 8 drafts. The cost: reviews are narrower, with fewer issues of other kinds than without the
 skill. Without a skill, the agent already catches misquoted numbers and misstated seed counts once
 told which paper to compare with (`RESULTS-C1.md`), so this skill earns its place on budgets.

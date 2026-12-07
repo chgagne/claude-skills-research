@@ -39,6 +39,11 @@ span, then named budget and direction (the competitor's larger figure counts as 
 on-span issues with no direction ("cannot be derived", "matches nothing") are not counted.
 Verdicts arm-blind (`private/c2/verdicts_test_primary.json`).
 
+> **Correction (2026-12-06, step-back review).** McNemar's p = 0.008 pairs runs by index and treats the 24 runs as
+> independent. By case, the gain rests on 4 of 8 cases (c140 and c156 at 3/3 vs 0/3, one run each on c116 and c148), none
+> against: sign test p = 0.0625 one-sided (0.125 two-sided). C3 reran the same 8 pairs, so it replicates run noise, not
+> case sampling. The direction is consistent; the evidence across cases is weaker than p = 0.008 suggests.
+
 ## Secondary
 
 | per run | fixed | current | without |

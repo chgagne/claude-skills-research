@@ -26,8 +26,8 @@ same cases (W2: recall 0.93 vs 0.94, consistency 0.84 vs 0.82, same cost). On fr
 drafts that version covered fewer judged-real defects than the bare agent (0.44 vs 0.68, W3): it wrote
 fewer rows because "no rule, no row" kept it inside the style defaults. The open criterion below raised
 coverage to 0.55 against 0.44 at the same judged-harm rate (0.081 vs 0.078); the bare agent still covers
-more (0.65), mostly mechanics and notation (W4). The fresh-eyes second pass (step 2b) brings it past
-the bare agent: coverage 0.64 against 0.57 bare and 0.45 without the pass, with the fewest judged-harmful
+more (0.65), mostly mechanics and notation (W4). The fresh-eyes second pass (step 2b) is non-inferior to
+the bare agent, with higher coverage but lower precision (0.63 vs 0.70 of proposals real): coverage 0.64 against 0.57 bare and 0.45 without the pass, with the fewest judged-harmful
 edits (0.085 vs 0.141 bare), at 2.3x the bare agent's cost ($5.42 vs $2.31 per run; W5). Told in prose
 to re-read, the agent skipped the pass; the split/merge scripts are what make it happen (16/18 runs). The
 render guard that refuses an unmerged ledger was added after W5 and is not measured. The calibrated,

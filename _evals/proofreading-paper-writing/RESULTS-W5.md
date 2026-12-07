@@ -12,6 +12,12 @@ judged-real writing defects against 0.567 for the bare agent (bar: at least bare
 published skill, with the lowest judged-harm share of the three arms (0.085 vs 0.141 bare). It costs 2.3x the
 bare agent per run ($5.42 vs $2.31).
 
+> **Correction (2026-12-06, step-back review).** The coverage criterion was non-inferiority (pass2 >= bare - 0.05), and
+> coverage is measured against a pool of the arms' own proposals, so the arm that proposes most gains by construction. Per
+> proposal, pass2 is less precise (REAL share 0.63 vs 0.70). Read as: non-inferior to bare, higher coverage, lower
+> precision, fewer harmful edits, 2.3x cost. Whether it beats a bare agent run twice and unioned (about the same cost) is
+> untested; that control is scheduled (journal 2026-12-06).
+
 ## Arms
 
 | arm | what it is |

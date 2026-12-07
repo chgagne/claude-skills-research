@@ -18,11 +18,11 @@ against the sources. Since the judge drifts between days, the arms of a comparis
 | Skill | What was measured | Where it stands |
 |---|---|---|
 | reviewing-paper-sources | Planted and documented inconsistencies (R1): bare ~22/24, skill 19/24 vs bare 20/24 on documented defects. Consistency (R2): no gain. Fixed form + checker (R3): same 12 sections in 18/18 reviews. One row per figure (R5b): figure coverage 0.94 vs 0.62 bare | Form and per-float rows merged; reduced 369 → 185 lines without loss and 9% cheaper (R6) |
-| comparing-papers | Planted budget understatements: budget list the agent must answer, **21/24 vs bare 13/24 (p = 0.008)**, replicated on a second day (23 vs 12, C3). Cost: narrower reviews | Merged (C2). A 7-axis answer table did not widen reviews (C3: real non-plant issues 0 vs bare 0.46/run); closed |
+| comparing-papers | Planted budget understatements: budget list the agent must answer, **21/24 vs bare 13/24** (p = 0.008 over runs; by case 4 of 8 favour, none against, sign test p = 0.06 one-sided; corrected 2026-12-06), replicated on a second day on the same pairs (23 vs 12, C3). Cost: narrower reviews | Merged (C2). A 7-axis answer table did not widen reviews (C3: real non-plant issues 0 vs bare 0.46/run); closed |
 | verifying-bibliography | Planted page shifts: skill = bare = 1.00. Real errors on fresh bibliographies: 0.94 after the given-name check (E2) | Reduced to its script (D4). Main gain: half the bare agent's cost |
 | verifying-proofs | Planted single-step errors: skill 8/8 = bare 8/8 (P1) | Reduced without loss (P2). Lean 4 certification by default: certifies real findings, 0 of 23 false findings certified (L5) |
 | surveying-literature | Recall on hard missing references, five measurements: +4.6 to +18 over bare, the +15 bar met once (B) and never reproduced; persistent loss on references the bare agent lists from memory | Iterations stopped after B5 |
-| proofreading-paper-writing | Coverage of real writing defects on fresh drafts | Fresh-eyes second pass per section, enforced by a script (W5): 0.64 vs bare 0.57, fewer harmful edits, at 2.3x cost |
+| proofreading-paper-writing | Coverage of real writing defects on fresh drafts | Fresh-eyes second pass per section, enforced by a script (W5): 0.64 vs bare 0.57 (a non-inferiority bar; lower precision, 0.63 vs 0.70 REAL share; unioned-bare control pending, corrected 2026-12-06), fewer harmful edits, at 2.3x cost |
 | explaining-derivations | Planted false steps and absorbed slips: bare flags 38/40 (X1, X2) | Reduced 316 → 184 lines (X3; two bars missed narrowly, merged by decision). Pipeline kept (X6, tool working); insisting on its subagent did not replicate X6's gain (X7), confirmed at 32 runs per arm (X8: same real gaps, false gaps 1.19 vs 0.53); readability no better than bare (RD1: 14.7 vs 13.9 obstacles per document); X3-X5 had run with the script crashing |
 | running-cluster-experiments, using-drac-clusters, collaborating-on-research | 16-21 decision scenarios from real incidents and written skill-blind (S1-S4) | Descriptions rewritten (S2), each cut to ~220 lines (S3) |
 
@@ -62,6 +62,7 @@ against the sources. Since the judge drifts between days, the arms of a comparis
 
 ## How not to fool ourselves (method lessons)
 
+- **The series' p-values treat runs (or references) as independent** (noted 2026-12-06, step-back). Runs on the same case are correlated, so the case is the unit that generalises: C2's p = 0.008 over runs is a sign test p = 0.06 by case (4 of 8 favour, none against); C3 replicated on the same pairs; surveying-literature's McNemar values pool references within drafts. Per-case tests were not recomputed for surveying.
 - **Single-day effects at 3-16 runs per arm do not reliably replicate** (also X6 → X7 → X8: the subagent's +0.6 real gaps and fewer false ones reversed the next day, and X8 at 32 runs per arm sided with X7). S1's 24 h-chunk effect (3/3 vs 0/3) and
   S3's stuck-rsync regression (6/12 vs 11/12, consistent within a day) both vanished on a fresh same-day rerun. Rerun
   before changing any text for one scenario.
