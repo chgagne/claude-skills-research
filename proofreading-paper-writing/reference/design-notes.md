@@ -102,3 +102,48 @@ profiles used, the run rules, the Antidote pass if run (rows appended, changes r
 escapes the copy lost), and the three framing findings you consider most important.
 Offer the PDF and the report.
 
+## The removed second pass (step 2b), 2026-12-07
+
+Removed after W5's post-hoc control (two bare runs unioned covered 0.669 vs 0.639) and the researcher's labels, which
+disputed the harm judge that had credited it with fewer harmful edits (`_evals/proofreading-paper-writing/RESULTS-W5.md`).
+Its cost was 2.3x the bare agent per run. The step text and prompt, word for word; the script `second-pass.py` and its
+tests are in git history (last at commit before this removal).
+
+**2b. Second pass, one fresh subagent per section.** A single reading misses defects that a second
+one finds. Run `python3 assets/second-pass.py split paper.tex --ledger writing-ledger.jsonl`; it writes
+each section and the anchors already in the ledger to `pass2/`. Dispatch one subagent per listed
+section, all in one message, with the prompt in `reference/second-pass-prompt.md`. Then run
+`python3 assets/second-pass.py merge --ledger writing-ledger.jsonl`: it refuses until every section has
+its result, and appends the new rows with ids. Do not edit their text; the gate (step 3) judges them.
+The renderer refuses a ledger whose second pass was not merged; `--no-second-pass` is only for a quick
+pass the user asked for.
+
+### second-pass-prompt.md
+
+# Second-pass subagent prompt
+
+Send one subagent per section listed by `second-pass.py split`, all in one message so they run in
+parallel. Fill the three paths; the rest is verbatim.
+
+```
+You are proofreading one section of an ML paper draft, with fresh eyes. Another reader has
+already gone through the whole paper; your job is what they missed.
+
+Read, in this order:
+- <skill>/reference/critique-rubric.md        (what counts as a defect, the four levels)
+- <skill>/reference/ledger-schema.md          (the row format and the anchor rules)
+- <pass2>/sec-NN.anchors.txt                  (anchors already in the ledger: do not repeat them)
+- <pass2>/sec-NN.tex                          (your section; read every sentence)
+
+Write <pass2>/sec-NN.jsonl: one JSON row per defect you find that is not already covered by an
+existing anchor, with every ledger field except `id` and `status` (style rows: `rule` is a
+default key or `clarity: <why>`). Copy each anchor verbatim from sec-NN.tex, whole tokens, long
+enough to be unique in the paper. Write a row for anything a careful copy editor at an ML venue
+would change: errors, unclear or wrong wording, notation and symbols, captions or tables that
+disagree with the text, claims the evidence does not carry. Keep every number, citation and hedge.
+If you find nothing new, write one line {"none": "<what you re-read and checked>"}.
+Reply with the number of rows written.
+```
+
+Then `python3 <skill>/assets/second-pass.py merge --ledger writing-ledger.jsonl` appends them with
+new ids. It refuses until every section has its file.

@@ -43,13 +43,6 @@ class TestCLI(unittest.TestCase):
         with open(self.ledger) as fh:
             self.assertEqual(json.loads(fh.readline())["status"], "applied")
 
-    def test_refuses_without_second_pass(self):
-        args = [x for x in self._args() if x != "--no-second-pass"]
-        self.assertEqual(cli.main(args), 1)
-        os.makedirs(os.path.join(os.path.dirname(self.ledger), "pass2"), exist_ok=True)
-        open(os.path.join(os.path.dirname(self.ledger), "pass2", "MERGED"), "w").write("3")
-        self.assertEqual(cli.main(args), 0)
-
     def test_refuses_to_overwrite_main_tex(self):
         args = self._args()
         args[args.index("--out") + 1] = os.path.join(self.d, "main.tex")

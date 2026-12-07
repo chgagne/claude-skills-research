@@ -7,6 +7,12 @@ parsable JSON block. All judging for all arms in one session (2026-11-12 20:17-2
 
 ## Verdict
 
+> **Judge disputed (2026-12-07).** The harm judge (good / not_defect / bad_fix / meaning_changed) was checked against
+> the researcher's blind labels on 30 W5 proposals: degrades-vs-not agreement 0.59, kappa -0.09 (22 firm, 8 unsure);
+> of 10 proposals it called harmful, the researcher found 8 improve the text and none degrade. Every judged-harm figure
+> below is disputed. Coverage figures stand, only partially checked (RESULTS-W5).
+
+
 **Coverage criterion not met; precision guard met. No merge.** The open criterion recovers about half of
 the gap between the published skill and the bare agent: `open` covers 0.547 of the judged-real defects,
 `current` 0.435, the bare agent 0.653. The bar was `open` >= bare - 0.05; `open` is at bare - 0.106. It does

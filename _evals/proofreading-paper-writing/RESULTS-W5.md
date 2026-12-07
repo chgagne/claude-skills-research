@@ -7,6 +7,12 @@ carried a parsable JSON block. All arms judged in one session (2026-11-13). Scor
 
 ## Verdict
 
+> **Judge disputed (2026-12-07).** The harm judge (good / not_defect / bad_fix / meaning_changed) was checked against
+> the researcher's blind labels on 30 W5 proposals: degrades-vs-not agreement 0.59, kappa -0.09 (22 firm, 8 unsure);
+> of 10 proposals it called harmful, the researcher found 8 improve the text and none degrade. Every judged-harm figure
+> below is disputed. Coverage figures stand, only partially checked (RESULTS-W5).
+
+
 **Both criteria met.** With a second pass by one fresh subagent per section, the skill covers 0.639 of the
 judged-real writing defects against 0.567 for the bare agent (bar: at least bare - 0.05) and 0.453 for the
 published skill, with the lowest judged-harm share of the three arms (0.085 vs 0.141 bare). It costs 2.3x the
@@ -94,3 +100,17 @@ at a lower cost ($4.62 vs $5.42). Single-run values reproduce the W5 score exact
 What pass2 keeps: fewer judged-harmful edits (0.085 vs 0.141 per proposal; a union of bare runs keeps bare's rate) and
 one ledger instead of two to merge. Pre-registered recommendation: make step 2b opt-in (researcher's decision pending).
 Same clusters for every number here; the cluster judge itself is unvalidated (human labels scheduled).
+
+## Human checks of the judges (2026-12-06/07, rules committed first)
+
+- **Coverage judge, partial:** the first 20 of 40 places (redrawn after a misread first packet): 15 firm, agreement 0.60,
+  kappa 0.17, 5 unsure (missing context); in 5 of 6 disagreements the researcher saw a defect the judge did not.
+  Stopped at 20 by the researcher's decision; below both bars on half the sample. Coverage figures stand as "partially
+  checked".
+- **Harm judge, disputed:** 30 single proposals, 10 per judge class: degrades-vs-not agreement 0.59, kappa -0.09 (22
+  firm, 8 unsure). Researcher's table (A improves / O neutral / D degrades) against the judge's good / not_defect /
+  harmful: A 6/3/8, O 1/3/0, D 1/0/0. Of the judge's 10 "harmful", 8 improve the text, 2 unsure. Population-weighted
+  over W5's 810 proposals, the researcher's labels give about 0.68 improve, 0.26 neutral, 0.06 degrade (22 answers,
+  all arms; indicative).
+- **Decision (researcher, 2026-12-07):** keep the single-pass skill, remove step 2b and its scripts (no validated gain,
+  2.3x cost); mark harm claims disputed (W4, W5); coverage left as partially checked.
