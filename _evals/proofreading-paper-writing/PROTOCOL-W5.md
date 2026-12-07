@@ -96,3 +96,7 @@ Question: does the second pass beat simply running the bare agent twice, at a si
   as measured. Below either: every coverage headline built on this judge (W3, W4, W5, the post-hoc control) is marked
   "judge disputed" in place. Reported: agreement within the judge's REAL and within its NOT items (the sample is
   balanced; the population is 53% REAL).
+- Amendment (2026-12-06, before any usable label): the first packet did not name the skill; the researcher read it as
+  derivation explanations and labelled 10 items under that reading (all N; archived, not used). Redrawn: 40 new items,
+  same stratification, seed 20261207, the 10 seen items excluded, header naming proofreading-paper-writing and what the
+  judge's label feeds. Rule unchanged. An optional "minor" note after a verdict is recorded, not scored.
