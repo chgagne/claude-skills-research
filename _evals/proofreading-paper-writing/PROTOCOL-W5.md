@@ -86,3 +86,13 @@ Question: does the second pass beat simply running the bare agent twice, at a si
   then: make step 2b opt-in. Union < 0.639: the second pass keeps its place. Reported, not criteria: LINE rule, per draft,
   union of two pass2 runs (same construction, for scale).
 - Caveat stated in advance: clusters were built from all 54 runs, so union and single-run coverage share one reference.
+
+## Judge validation by the researcher (2026-12-06, committed before any human label)
+
+- 40 W5 cluster items (CHAR rule), 20 the judge labelled REAL and 20 NOT, seeded sample (20261206), shuffled, shown with
+  the judge's own instructions and text, judge label hidden. Key: `private/w5/human_label_key.json`; reader:
+  `private/w5/human_agree.py`.
+- Reading rule: raw agreement >= 0.80 and Cohen's kappa >= 0.60: the cluster judge is usable, and W3-W5 coverage stands
+  as measured. Below either: every coverage headline built on this judge (W3, W4, W5, the post-hoc control) is marked
+  "judge disputed" in place. Reported: agreement within the judge's REAL and within its NOT items (the sample is
+  balanced; the population is 53% REAL).
