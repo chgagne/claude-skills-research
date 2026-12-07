@@ -100,3 +100,19 @@ Question: does the second pass beat simply running the bare agent twice, at a si
   derivation explanations and labelled 10 items under that reading (all N; archived, not used). Redrawn: 40 new items,
   same stratification, seed 20261207, the 10 seen items excluded, header naming proofreading-paper-writing and what the
   judge's label feeds. Rule unchanged. An optional "minor" note after a verdict is recorded, not scored.
+- Amendment (2026-12-07, researcher's decisions after 20 labels): "unsure" verdicts are excluded from agreement and
+  kappa and reported as a count. The coverage packet stops at 20 and is reported as partial: 15 firm, agreement 0.60,
+  kappa 0.17, 5 unsure (you R / judge NOT on 5 of the 6 disagreements). Below both bars on half the sample.
+
+## Harm-judge validation (2026-12-07, committed before any label)
+
+The researcher's concern: edits that degrade the text ("better do nothing than degrade it"). W5's precision judge
+labels each proposal good / not_defect / bad_fix / meaning_changed; harm = bad_fix + meaning_changed.
+- 30 single proposals from W5's test runs, all arms, 10 per judge class (good; not_defect; harmful), seed 20261207,
+  shuffled, the judge's own context shown (source lines, quote, replacement, reason), label and arm hidden.
+  Packet: `~/Claude/ponctuels/validation-juge/w5-30-propositions.md`; key `private/w5/harm_label_key.json`; reader
+  `private/w5/harm_agree.py`.
+- Researcher's labels: A (improves), O (neutral or unnecessary), D (degrades, including a changed meaning), or unsure.
+- Primary: binary degrades vs not. Judge usable for harm if agreement >= 0.80 and kappa >= 0.60 over firm answers.
+- Key secondary: the share of judge-"good" and judge-"not_defect" items the researcher marks D. If high, W5's harm rates
+  (0.085 pass2, 0.141 bare) undercount degradation. Reported: 3x3 table, unsure count.
