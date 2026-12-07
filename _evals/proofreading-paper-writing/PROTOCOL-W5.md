@@ -75,3 +75,14 @@ To be added as amendment 1 before the first test run.
   $185 + judges, under the $250 return point.
 - Material hash over 208 files (`private/w5/FROZEN_W5.txt`):
   `021b2287e11e0eedaf977d2dfab483a8f2a779ff940834f147447cc3ae3f4329`; scorer `885e20ccbfe4`.
+
+## Post-hoc control (2026-12-06, committed before computing; step-back review, researcher's decision)
+
+Question: does the second pass beat simply running the bare agent twice, at a similar cost ($4.62 vs $5.42)?
+- Union coverage: per test draft, for each of the 3 pairs of bare (`without`) runs, the REAL clusters (CHAR rule, the
+  same clusters and cluster verdicts as the W5 score) hit by either run, over the draft's REAL clusters; mean over 18
+  pairs. No new runs, no new judging. Code: `private/w5/union_w5.py`.
+- Rule: union >= pass2's 0.639 means the second pass is not shown better than paying twice for bare; recommendation
+  then: make step 2b opt-in. Union < 0.639: the second pass keeps its place. Reported, not criteria: LINE rule, per draft,
+  union of two pass2 runs (same construction, for scale).
+- Caveat stated in advance: clusters were built from all 54 runs, so union and single-run coverage share one reference.
