@@ -46,7 +46,7 @@ coverage. Ask once; do not re-ask mid-review.
 | Map the field | `surveying-literature` (`--field-map TOPIC`) | similar |
 | Deep paper comparison | `comparing-papers` | ~1 min per paper, fetches LaTeX source |
 | Check the mathematics | `verifying-proofs` | seconds for a 46-proof corpus; no dependencies in its default mode |
-| Expand a derivation | `explaining-derivations` | one subagent and one PDF per theorem; minutes each |
+| Expand a derivation | `explaining-derivations` | one PDF per theorem with its gap ledger; minutes each |
 | Proofread the writing | `proofreading-paper-writing` | one pass: ledger, gate, render; about 10 min; uses style profiles when present |
 
 Offer bibliography verification **pre-selected** (highest finding-rate per minute). Run a gap

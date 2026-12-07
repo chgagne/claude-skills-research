@@ -1,9 +1,13 @@
 ---
 name: surveying-literature
-description: Use when finding related work a draft may have missed, checking whether a contribution has already been published, or mapping what a research area looks like. Triggers on "what related work did we miss", "has this been done before", "is our contribution novel", "map this field", "survey the literature on X", or a paper draft whose related-work section looks thin.
+description: Use only when the user explicitly asks for a literature search or sweep — "what related work did we miss", "has this been done before", "is our contribution novel", "map this field", "survey the literature on X", or another skill hands it a draft for a gap sweep. Not for a passing remark that a related-work section looks thin: there, answer from memory and offer the sweep. A sweep costs about 2.5 times an unaided answer.
 ---
 
 # Surveying Literature
+
+> **Opt-in (2026-12-06).** Measured against the bare agent, a sweep adds +6 to +9 points of recall on hard
+> missing references, at about 2.5 times the cost, and can lose references the bare agent names from memory
+> (`_evals/README.md`, closing decisions). Run it when the user asks for it; say what it costs.
 
 ## Overview
 

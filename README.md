@@ -65,7 +65,9 @@ systems, authors), then every candidate confirmed for free against Crossref and 
 `lookup-titles.py` instead of being searched for again. A script that expands through the
 citation graph across five engines, and clusters a field, is optional. Measured on held-out
 arXiv drafts in `_evals/`: the gain over the bare agent on hard references was +6 to +18
-points on earlier sets and +4.6 on the latest; the current version costs 0.75 of the previous.
+points on earlier sets and +4.6 on the latest; the current version costs 0.75 of the previous. Since
+2026-12-06 it is opt-in: it runs when a literature search is asked for, because the gain (+6 to +9 points)
+costs about 2.5 times an unaided answer and can lose references the bare agent names from memory.
 
 **`comparing-papers`** — puts a draft and its closest prior work side by side on the axes
 reviewers attack: training scale, seeds, compute, protocol, metrics. Fetches LaTeX source in
@@ -94,8 +96,10 @@ derivation.** A step nobody can justify explicitly leaves the document as a
 gap-ledger row with a severity, and that ledger feeds back into the review. Each
 step is rendered as what changed, why the move is licensed, what would break it,
 and what a checker made of it — with `licensed by` restricted to a closed set of
-four shapes, because a free-text justification field invites a plausible-sounding
-reason for a step nobody checked.
+five shapes, because a free-text justification field invites a plausible-sounding
+reason for a step nobody checked. Since 2026-12-06 the agent writes the document itself; the
+plan/dispatch/assemble tool is optional. Measured: the bare agent already flags slips, readability
+is no better than without the skill, and what the skill adds is the gap ledger.
 
 **`proofreading-paper-writing`** — a critical reader for the prose. Judges each sentence,
 paragraph and framing choice against a style profile distilled from published papers at

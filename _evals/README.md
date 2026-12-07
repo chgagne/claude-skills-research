@@ -5,6 +5,28 @@ bare agent, by the agent with the skill, and by the agent with a skill it wrote 
 each protocol committed before its first scored run. Last updated 2026-12-06 (RD1 scored: no readability gain). Dated session
 entries (the reasoning behind each step) are in `journal/`, from 2026-10-23.
 
+## Purpose and stopping rule (researcher's decision, 2026-12-06)
+
+**Purpose.** Decide, per skill, whether it earns its place against the bare agent on the current default model: by
+detection, by this lab's conventions, or by cost. Cut what does not.
+
+**Stopping rule.** A skill closes once its decision is written below. It reopens only when the default model changes or
+a real-use failure is logged (usage log: `~/.claude/skills-usage.log`, local, not in this repo). No SKILL.md wording
+experiment without a logged failure behind it.
+
+## Closing decisions (2026-12-06, after the step-back)
+
+| Skill | Decision | What it earns |
+|---|---|---|
+| comparing-papers | keep | budget list: 21/24 vs bare 13/24 (C2), gain on 4 of 8 cases, none against |
+| verifying-bibliography | keep | same recall as bare at about half the cost (E, E2) |
+| reviewing-paper-sources | keep | fixed form and per-figure rows (coverage 0.94 vs 0.62, R5b); convention, not detection (R1) |
+| verifying-proofs | keep, Lean as an opt-in tool | detection = bare (P1); Lean certifies, 0/23 false findings certified (L5) |
+| 3 process skills | keep | lab conventions (S1-S5) |
+| explaining-derivations | thin template | gap ledger and the no-manufactured-justification guard; bare at ceiling on slips, no readability gain (X1-X8, RD1); pipeline optional |
+| surveying-literature | explicit opt-in | +6 to +9 on hard references at 2.6x cost, loses memory-reachable recall (B-series) |
+| proofreading-paper-writing | pending | second pass not shown better than two bare runs (W5 control); waits on the judge validation |
+
 ## State
 
 | Skill | Protocol | Material | Result |

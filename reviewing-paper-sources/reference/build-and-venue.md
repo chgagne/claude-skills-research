@@ -91,7 +91,7 @@ running off the page means the content needs splitting, not the preamble.
 | Field map | `lit-review-<date>.md` / `.pdf` | A + B |
 | Head-to-head comparison | `paper-comparison-<date>.md` / `.pdf`, `review-assets/comparison.json` | A + B |
 | Proof check | `review-assets/proofcheck-report.md` / `.pdf`, `proof-ledger.json`, `checks/*.py` | A + B |
-| Expanded derivations | `derivations/<label>.tex` / `.pdf`, `derivations/gaps.json` | A + B |
+| Expanded derivations | `derivations/<label>.tex` / `.pdf` (ledger inside; `gaps.json` when the optional tool is used) | A + B |
 | Build helper | `md2pdf` copied into `review-assets/` (one file, self-contained) | A + B |
 | Writing markup | `main-annotated.tex` / `.pdf` (author `LG`, green) | A |
 | Writing report | `writing-report.md` / `.pdf`, `writing-ledger.jsonl`, `glossary.md` | A (report only in B) |
