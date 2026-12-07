@@ -79,3 +79,18 @@ coverage (0.51, 0.55) is at the `current` level. They are scored as part of the 
 Outcome row "both met": merge `proofread-pass2` with a measured line. Held for the researcher's go-ahead,
 because of the 2.3x cost and the 2/18 runs that skipped the fan-out (both are decisions about the
 published skill, not about the measurement).
+
+## Post-hoc control: two bare runs unioned (2026-12-06, rule committed first, 6fd3bb7)
+
+**The second pass is not shown better than running the bare agent twice.** Union of two bare runs covers 0.669 of the
+judged-real clusters against 0.639 for one pass2 run (CHAR rule; LINE: 0.756 vs 0.775), and is higher in 5 of 6 drafts,
+at a lower cost ($4.62 vs $5.42). Single-run values reproduce the W5 score exactly (0.639, 0.567).
+
+| CHAR coverage per draft | 1 | 2 | 3 | 4 | 5 | 6 |
+|---|---|---|---|---|---|---|
+| pass2, one run | 0.660 | 0.632 | 0.667 | 0.671 | 0.650 | 0.557 |
+| bare, union of two | 0.667 | 0.694 | 0.742 | 0.426 | 0.673 | 0.813 |
+
+What pass2 keeps: fewer judged-harmful edits (0.085 vs 0.141 per proposal; a union of bare runs keeps bare's rate) and
+one ledger instead of two to merge. Pre-registered recommendation: make step 2b opt-in (researcher's decision pending).
+Same clusters for every number here; the cluster judge itself is unvalidated (human labels scheduled).
