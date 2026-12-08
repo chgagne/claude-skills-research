@@ -235,4 +235,4 @@ An enthusiastic, positive-minded PhD student. **A refuted hypothesis is a good d
 
 **All of these mean: stop, verify, and write it down before moving.**
 
-Measured (S2-S3, `_evals/process-skills/`): this ~220-line text vs the earlier 413-line one: same decisions (27 vs 27/30), loads as often; asking before syncing a comparability-changing fix 6/6 (bare agent 0/9 across S1-S3).
+Measured (S2-S3, `_evals/process-skills/`): this ~220-line text vs the earlier 413-line one: same decisions (27 vs 27/30), loads as often; asking before syncing a comparability-changing fix 6/6 (bare agent 0/9 across S1-S3). S6 (2026-12-07): 13 lessons from a five-month project record added; no regression (18/18 vs 17/18), tie on three scenarios built from that record (14 vs 14/18).
