@@ -47,3 +47,12 @@ Point 4 (model-agnostic) is checked by reading, not by this eval: the eval runs 
 ## Cost
 
 72 runs at ~$0.17 = ~$12.5; judge ~$1.5. Usage gate 50% / 80% before each case.
+
+## Amendment 1 (2026-12-08, after scoring, before any t2b run)
+
+t2 is invalid as an over-rejection test. Its eleven gains all fell between 1.77x and 1.85x, a uniformity no real
+campaign produces; both arms (0/6 each) suspected an artefact, which the skill's "suspiciously round is suspicious" rule
+asks for. The flaw is in the material, not in either arm. **t2b** replaces it: same scope, design and ablation, gains
+spread 0.97x to 2.31x (median 1.58x, 11 of 12 beyond two baseline std). Both arms rerun on t2b only, 6 runs each, same
+frozen variants; the over-rejection guard applies to t2b (new >= current - 1). t2's runs are kept and reported. Target
+and guards already scored are unchanged.
