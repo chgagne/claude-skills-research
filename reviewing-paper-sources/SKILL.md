@@ -1,6 +1,6 @@
 ---
 name: reviewing-paper-sources
-description: Use when asked to review, critique, or assess an academic paper from its LaTeX sources — including pre-submission critique of a student's or collaborator's draft, or a referee report for a venue. Also when the only artifact is a blind PDF with no sources. Triggers on "review this paper", "assess the paper", "read my student's draft", "referee report", a directory holding main.tex/refs.bib/*.cls, a submission PDF to review, or a request to check a paper's claims, figures, bibliography or math.
+description: Use when asked to review, critique, or assess an academic paper from its LaTeX sources — including pre-submission critique of a student's or collaborator's draft, or a referee report for a venue. Also when the document is a student's thesis or PhD proposal to review before it goes to the committee. Also when the only artifact is a blind PDF with no sources. Triggers on "review this paper", "assess the paper", "read my student's draft", "review my student's proposal", "referee report", a directory holding main.tex/refs.bib/*.cls, a submission PDF to review, or a request to check a paper's claims, figures, bibliography or math.
 ---
 
 # Reviewing Paper Sources
@@ -22,6 +22,10 @@ A paper review is an **evidence-gathering exercise, not a reading exercise**. Th
 | Scores/verdict | Yes (both modes) | Yes |
 
 If it is ambiguous, ask. "My student's paper" ⇒ Mode A. "I'm reviewing for X" ⇒ Mode B.
+
+**A thesis proposal** (PhD or master's proposal, doctoral exam document) is Mode A with a plan
+to audit instead of results, a committee instead of a venue, and its own deliverable without
+scores. Read `reference/proposal-review.md` before phase 0: it replaces phases 2, 4, 4a and 6.
 
 **Then establish what you were given and where it is.** PDF only (the usual referee case): run
 `python3 assets/run-pdfshim.py paper.pdf --out review-assets/` and read `reference/pdf-only-review.md`.
@@ -175,6 +179,7 @@ from the text layer** (render the page and look). The rest, with cases: `referen
 | Artifact | Name | Mode |
 |---|---|---|
 | Prose review | `review-<reviewer>-<YYYYMMDD>.md` / `.pdf` | A + B |
+| Proposal feedback | `feedback-<YYYYMMDD>.md` / `.pdf`, `refs-corrected.bib` | thesis proposal |
 | Annotated sources, corrected bibliography | `main-annotated.tex` / `.pdf`, `refs-corrected.bib` | A |
 | Module reports (bibcheck, proofcheck, gaps, comparison, writing) | `review-assets/*.md` / `.pdf` | A + B |
 | PDF pseudo-source | `review-assets/structure.md`, `refs.bib`, `body-*.txt` | PDF-only |
@@ -184,4 +189,5 @@ Every `.md` gets a `.pdf` from `md2pdf --review`; deliver both. Full artifact li
 
 `assets/`: `check-review-form.py` (phase 6), `changes-preamble.tex`, `run-pdfshim.py` + `pdfshim/`.
 `reference/`: `review-template.md`, `claim-audit.md`, `bibliography-audit.md`,
-`annotating-with-changes.md`, `pdf-only-review.md`, `build-and-venue.md`, `recurring-findings.md`.
+`annotating-with-changes.md`, `pdf-only-review.md`, `proposal-review.md`, `build-and-venue.md`,
+`recurring-findings.md`.

@@ -48,6 +48,8 @@ yourself, render the figures, recompute the headline statistic, audit every refe
 then try to refute your own findings before delivering them.
 Phase 0 asks which optional modules below to run. Handles both internal review (a
 colleague's draft, with proposed fixes) and external refereeing (diagnosis only).
+A student's thesis proposal is a third case: the plan is audited instead of results, the
+neighbouring papers are read in full, and the feedback carries no scores.
 
 **`verifying-bibliography`** — finds incorrect and fabricated references. Resolves a stable
 identifier first, then compares the record *back* against the `.bib`. That inversion is the
